@@ -8,6 +8,7 @@
     <script src="assets/js/browser-check.js?v=1.0.4" defer></script>
     <script src="assets/js/error-reporter.js?v=20260729-external-synchronizer-filter" defer></script>
 	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta name="theme-color" content="#f4f1e8" />
     <meta name="naver-site-verification" content="6694c688ca87f2b5e6ff142d1d6576f8bfbdb267" />
 	<title>ゴルフスイング無料診断・AI解析｜動画アップロードで分析</title>
 	<meta name="description" content="ゴルフスイングを動画で無料診断。アップロードするとAIが姿勢、テンポ、インパクト、スライス傾向を分析し、改善ポイントを返します。" />
@@ -41,7 +42,7 @@
 	<link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
 	<link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
 	<link
-		href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&display=swap"
+		href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap"
 		rel="stylesheet">
 <link rel="stylesheet" href="assets/vendor/pretendard/pretendard.css">
     <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.1/kakao.min.js"></script>
@@ -51,7 +52,7 @@
             document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/4.3.0/marked.min.js"><\/script>');
         }
     </script>
-	<link rel="stylesheet" href="assets/css/style.css?v=20260730-seo">
+	<link rel="stylesheet" href="assets/css/style.css?v=20261209-v2">
 	<script defer src="assets/js/ga.js?v=1.0.0"></script>
 	<script type="text/javascript" src="//wcs.pstatic.net/wcslog.js"></script>
 	<script type="text/javascript">
@@ -62,8 +63,8 @@
 		}
 	</script>
 
-    <link rel="stylesheet" href="assets/css/analysis.css?v=20260730-seo">
-    <link rel="stylesheet" href="assets/css/analysis-loaders.css">
+    <link rel="stylesheet" href="assets/css/analysis.css?v=20261209-v2">
+    <link rel="stylesheet" href="assets/css/analysis-loaders.css?v=20261209-v2">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -148,33 +149,34 @@
   <script src="/assets/js/account-badge-clearance.js?v=20261203-v5" defer data-targets=".lang-switcher" data-row=".home-nav" data-push=".analysis-container"></script>
     <meta property="og:image:secure_url" content="https://golf.archerlab.dev/assets/images/social/golf-representative.png">
     <meta property="og:image:type" content="image/png">
-<link rel="stylesheet" href="/assets/css/privacy-links.css?v=20261101-privacy">
+<link rel="stylesheet" href="/assets/css/privacy-links.css?v=20261209-v2">
 </head>
 
 <body>
 
 	<main class="site-main">
         <div class="home-nav">
-            <a href="index-jp" class="home-btn">
-                <span class="home-icon">🏠</span>
-                <span class="home-text">HOME</span>
-            </a>
+            <a href="index-jp" class="home-btn"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span class="home-text">HOME</span></a>
         </div>
-        <div class="lang-switcher">
+        <nav class="lang-switcher" aria-label="言語選択">
             <a href="analysis" class="lang-link">KR</a>
             <a href="analysis-en" class="lang-link">EN</a>
             <a href="analysis-jp" class="lang-link active">JP</a>
-        </div>
+        </nav>
         <div class="analysis-container">
-            <h1 class="hero__title">無料AIゴルフスイング診断</h1>
+            <div class="studio-layout">
+                <div class="studio-hero">
+                    <div class="studio-visual-card" aria-hidden="true">
+                        <img src="assets/images/golf-studio-stage.webp" alt="" decoding="async">
+                    </div>
+                    <h1 class="hero__title">無料AIゴルフスイング診断</h1>
 
-            <button id="guideBtn" class="guide-btn">
-                <span class="guide-icon">ℹ️</span> 利用案内
-            </button>
-
-            <div class="options-grid">
+            <button type="button" id="guideBtn" class="guide-btn"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><span>利用案内</span></button>
+                </div>
+                <div class="studio-workbench">
+                    <div class="options-grid">
                 <div>
-                    <label class="section-title">クラブ (Club)</label>
+                    <label class="section-title" for="danceGenre">クラブ (Club)</label>
                     <select id="danceGenre">
                         <option value="Driver">ドライバー (Driver)</option>
                         <option value="WoodHybrid">ウッド/ユーティリティ (Wood/Hybrid)</option>
@@ -185,19 +187,19 @@
             </div>
 
             <div class="upload-area" id="dropZone">
-                <span class="upload-icon">📁</span>
+                <span class="upload-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M20 16v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3"/></svg></span>
                 <label for="videoInput" class="upload-btn-label">動画を選択</label>
                 <input type="file" id="videoInput" accept="video/*">
                 <p class="upload-hint">または動画をここにドラッグ＆ドロップ</p>
                 <div id="fileName" class="file-name"></div>
             </div>
 
-            <button id="analyzeBtn" disabled>分析＆コーチング</button>
+            <button type="button" id="analyzeBtn" disabled>分析＆コーチング</button>
 <p class="upload-privacy-note">動画はCloudflare R2に一時保存し、AI解析の実行後に削除を試みます。残った完成動画はアップロード完了から30分後に毎時の削除処理の対象となります。共有結果は30日間保存します。 <a href="/privacy-jp#upload-privacy">プライバシーポリシー</a></p>
 
             <div id="result"></div>
-
-            <section class="analysis-resource-guide" aria-labelledby="analysisGuideTitle">
+                </div>
+                <section class="analysis-resource-guide" aria-labelledby="analysisGuideTitle">
                 <h2 id="analysisGuideTitle">解析前にご確認ください</h2>
                 <details>
                     <summary>解析するポイントと結果の見方</summary>
@@ -213,16 +215,13 @@
                     <a href="/seo/driver-slice-naoshikata">スライスの直し方</a>
                 </nav>
             </section>
+            </div>
 
             <footer class="site-footer">
                 <div class="site-footer__inner">
                     <div class="contact-links">
-                        <button id="contactBtn" class="contact-link" onclick="openContactModal()" style="cursor: pointer; font-family: inherit;">
-                            <span class="contact-icon">📞</span> お問い合わせ
-                        </button>
-                        <button id="installBtn" class="contact-link" onclick="installApp()" style="cursor: pointer; font-family: inherit; margin-left: 10px;">
-                            <span class="contact-icon">⬇️</span> アプリインストール
-                        </button>
+                        <button type="button" id="contactBtn" class="contact-link" onclick="openContactModal()"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>お問い合わせ</span></button>
+                        <button type="button" id="installBtn" class="contact-link" onclick="installApp()"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg><span>アプリインストール</span></button>
                     </div>
                     <p class="copyright">© 2026 ArcherLab. All rights reserved.</p>
                     <p class="policy-links"><a href="/terms-jp">利用規約</a></p>
@@ -233,19 +232,19 @@
 	</main>
 
     <!-- Contact Modal -->
-    <div id="contactModal" class="modal-overlay">
+    <div id="contactModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
         <div class="modal-container contact-modal-container">
             <div class="modal-header">
-                <h3 class="modal-title">お問い合わせ</h3>
-                <button class="modal-close" onclick="closeContactModal()">&times;</button>
+                <h3 id="contactModalTitle" class="modal-title">お問い合わせ</h3>
+                <button type="button" class="modal-close" aria-label="閉じる" onclick="closeContactModal()">&times;</button>
             </div>
             <div class="modal-body">
                 <div class="contact-options">
                     <a href="https://open.kakao.com/o/pF6xil6h" target="_blank" rel="noopener noreferrer" class="contact-option kakao">
-                        <span class="contact-icon">💬</span> カカオトーク オープンチャット
+                        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>カカオトーク オープンチャット</span>
                     </a>
                     <a href="mailto:archerlab@archerlab.dev" class="contact-option email">
-                        <span class="contact-icon">📧</span> メールを送る
+                        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>メールを送る</span>
                     </a>
                 </div>
             </div>
@@ -263,6 +262,13 @@
             if (e.target === this) {
                 closeContactModal();
             }
+        });
+        document.addEventListener('keydown', function(e) {
+            if (e.key !== 'Escape') return;
+            closeContactModal();
+            var gm = document.getElementById('guideModal');
+            if (gm && gm.style.display === 'flex') { gm.style.display = 'none'; document.body.style.overflow = 'auto'; }
+            if (typeof closeModal === 'function') closeModal();
         });
 
         let deferredPrompt;
@@ -309,52 +315,47 @@
     </script>
 
     <!-- Result Modal -->
-    <div id="resultModal" class="modal-overlay">
+    <div id="resultModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
         <div class="modal-container">
             <div class="modal-header">
                 <h3 id="modalTitle" class="modal-title">精密分析結果</h3>
-                <button id="modalCloseBtn" class="modal-close" onclick="closeModal()">&times;</button>
+                <button type="button" id="modalCloseBtn" class="modal-close" aria-label="閉じる" onclick="closeModal()">&times;</button>
             </div>
             <div id="modalBody" class="modal-body">
                 <!-- Analysis content will be injected here -->
             </div>
-            <button id="scrollTopBtn" title="トップへ">↑</button>
+            <button type="button" id="scrollTopBtn" aria-label="トップへ" title="トップへ">↑</button>
             <div id="modalFooter" class="modal-footer">
-                <button class="share-btn share-kakao" onclick="shareKakao()" style="margin-right: 10px;">
-                    💬 カカオトーク共有
-                </button>
-                <button class="share-btn share-copy" onclick="copyResult()">
-                    📋 結果をコピー
-                </button>
+                <button type="button" class="share-btn share-kakao" onclick="shareKakao()">カカオトーク共有</button>
+                <button type="button" class="share-btn share-copy" onclick="copyResult()">結果をコピー</button>
             </div>
         </div>
     </div>
 
     <!-- Guide Modal -->
-    <div id="guideModal" class="modal-overlay">
+    <div id="guideModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle">
         <div class="modal-container guide-container">
             <div class="modal-header">
-                <h3 class="modal-title">利用案内</h3>
-                <button id="guideCloseBtn" class="modal-close">&times;</button>
+                <h3 id="guideModalTitle" class="modal-title">利用案内</h3>
+                <button type="button" id="guideCloseBtn" class="modal-close" aria-label="閉じる">&times;</button>
             </div>
             <div class="modal-body guide-body">
                 <div class="guide-section">
-                    <h4>🤖 ゴルフスイング分析とは？</h4>
+                    <h4>ゴルフスイング分析とは？</h4>
                     <p>マルチモーダルAIが動画で確認できるフレームを見て、<strong>アドレス、バックスイング、インパクト区間、フィニッシュ</strong>の観察ポイントを整理します。</p>
                     <p>カメラ角度、明るさ、フレームレートによって結果は変わります。映っていないクラブや球筋のデータを直接測定するものではありません。</p>
                 </div>
                 <div class="guide-section">
-                    <h4>📊 スコアはどう見ればよいですか？</h4>
+                    <h4>スコアはどう見ればよいですか？</h4>
                     <p>スコアは1本の動画で見える姿勢とバランスをまとめた<strong>相対的なAI推定値</strong>です。公式指標、ハンディキャップ、プロレッスンの診断ではありません。</p>
                     <div class="guide-sub-text">
-                        <span class="guide-icon">💡</span>
                         <div class="guide-content">
                             同じ角度と明るさで繰り返し撮影し、一度に一つの動きの変化を比較する用途にご利用ください。
                         </div>
                     </div>
                 </div>
                 <div class="guide-section">
-                    <h4>💡 利用方法</h4>
+                    <h4>利用方法</h4>
                     <ol>
                         <li><strong>クラブ選択</strong>: ドライバー、ウッド/ユーティリティ、アイアン、ウェッジから選択</li>
                         <li><strong>動画選択</strong>: 分析する動画を選択またはドラッグ＆ドロップ</li>
@@ -362,7 +363,7 @@
                     </ol>
                 </div>
                 <div class="guide-section">
-                    <h4>⚠️ 推奨事項</h4>
+                    <h4>推奨事項</h4>
                     <ul>
                         <li>頭からつま先まで全身がはっきりと映っている動画を推奨します。</li>
                         <li>側面撮影（Down the Line）の場合、ターゲットラインと平行に撮影すると正確なプレーン分析が可能です。</li>
@@ -375,7 +376,7 @@
         </div>
     </div>
 
-    <script src="assets/js/custom-select.js?v=1.0.3"></script>
+    <script src="assets/js/custom-select.js?v=20261209-v2"></script>
     <script src="assets/js/analysis-bg.js?v=20260730-seo"></script>
     <script>
         const ANALYSIS_CONFIG = {

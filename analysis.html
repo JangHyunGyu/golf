@@ -8,6 +8,7 @@
     <script src="assets/js/browser-check.js?v=1.0.4" defer></script>
     <script src="assets/js/error-reporter.js?v=20260729-external-synchronizer-filter" defer></script>
 	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta name="theme-color" content="#f4f1e8" />
     <meta name="naver-site-verification" content="6694c688ca87f2b5e6ff142d1d6576f8bfbdb267" />
 	<title>무료 AI 골프 스윙 분석 | 영상 업로드 온라인 진단</title>
 	<meta name="description" content="스윙 영상을 업로드하면 AI가 자세, 템포, 임팩트 구간과 슬라이스 징후를 살펴보고 개선 연습을 제안하는 무료 온라인 골프 스윙 분석입니다." />
@@ -40,7 +41,7 @@
 	<link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
 	<link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
 	<link
-		href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&display=swap"
+		href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap"
 		rel="stylesheet">
 <link rel="stylesheet" href="assets/vendor/pretendard/pretendard.css">
     <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.1/kakao.min.js"></script>
@@ -50,7 +51,7 @@
             document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/4.3.0/marked.min.js"><\/script>');
         }
     </script>
-	<link rel="stylesheet" href="assets/css/style.css?v=20260730-seo">
+	<link rel="stylesheet" href="assets/css/style.css?v=20261209-v2">
 	<!-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script> -->
 	<script defer src="assets/js/ga.js?v=1.0.0"></script>
 	<script type="text/javascript" src="//wcs.pstatic.net/wcslog.js"></script>
@@ -62,8 +63,8 @@
 		}
 	</script>
 
-    <link rel="stylesheet" href="assets/css/analysis.css?v=20260730-seo">
-    <link rel="stylesheet" href="assets/css/analysis-loaders.css">
+    <link rel="stylesheet" href="assets/css/analysis.css?v=20261209-v2">
+    <link rel="stylesheet" href="assets/css/analysis-loaders.css?v=20261209-v2">
     <!-- <link rel="stylesheet" href="assets/css/custom-select.css"> -->
     <script type="application/ld+json">
     {
@@ -148,33 +149,34 @@
   <script src="/assets/js/account-badge-clearance.js?v=20261203-v5" defer data-targets=".lang-switcher" data-row=".home-nav" data-push=".analysis-container"></script>
     <meta property="og:image:secure_url" content="https://golf.archerlab.dev/assets/images/social/golf-representative.png">
     <meta property="og:image:type" content="image/png">
-<link rel="stylesheet" href="/assets/css/privacy-links.css?v=20261101-privacy">
+<link rel="stylesheet" href="/assets/css/privacy-links.css?v=20261209-v2">
 </head>
 
 <body>
 
 	<main class="site-main">
         <div class="home-nav">
-            <a href="/" class="home-btn">
-                <span class="home-icon">🏠</span>
-                <span class="home-text">HOME</span>
-            </a>
+            <a href="/" class="home-btn"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span class="home-text">HOME</span></a>
         </div>
-        <div class="lang-switcher">
+        <nav class="lang-switcher" aria-label="언어 선택">
             <a href="analysis" class="lang-link active">KR</a>
             <a href="analysis-en" class="lang-link">EN</a>
             <a href="analysis-jp" class="lang-link">JP</a>
-        </div>
+        </nav>
         <div class="analysis-container">
-            <h1 class="hero__title">무료 AI 골프 스윙 분석</h1>
+            <div class="studio-layout">
+                <div class="studio-hero">
+                    <div class="studio-visual-card" aria-hidden="true">
+                        <img src="assets/images/golf-studio-stage.webp" alt="" decoding="async">
+                    </div>
+                    <h1 class="hero__title">무료 AI 골프 스윙 분석</h1>
 
-            <button id="guideBtn" class="guide-btn">
-                <span class="guide-icon">ℹ️</span> 이용 안내
-            </button>
-
-            <div class="options-grid">
+            <button type="button" id="guideBtn" class="guide-btn"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><span>이용 안내</span></button>
+                </div>
+                <div class="studio-workbench">
+                    <div class="options-grid">
                 <div>
-                    <label class="section-title">클럽 (Club)</label>
+                    <label class="section-title" for="danceGenre">클럽 (Club)</label>
                     <select id="danceGenre">
                         <option value="Driver">드라이버 (Driver)</option>
                         <option value="WoodHybrid">우드/유틸리티 (Wood/Hybrid)</option>
@@ -186,21 +188,21 @@
             </div>
 
             <div class="upload-area" id="dropZone">
-                <span class="upload-icon">📁</span>
+                <span class="upload-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M20 16v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3"/></svg></span>
                 <label for="videoInput" class="upload-btn-label">영상 선택하기</label>
                 <input type="file" id="videoInput" accept="video/*">
                 <p class="upload-hint">또는 영상을 여기로 드래그하세요</p>
                 <div id="fileName" class="file-name"></div>
             </div>
 
-            <button id="analyzeBtn" disabled>분석 & 코칭</button>
+            <button type="button" id="analyzeBtn" disabled>분석 & 코칭</button>
 <p class="upload-privacy-note">영상은 Cloudflare R2에 임시 저장하고 AI 분석을 실행한 뒤 삭제를 시도합니다. 업로드 완료 후 30분이 지난 영상은 매시간 실행하는 정리 작업에서 삭제하며 공유 결과는 30일간 보관합니다. <a href="/privacy#upload-privacy">개인정보처리방침</a></p>
 
             <!-- Loading div removed, moved to modal -->
 
             <div id="result"></div>
-
-            <section class="analysis-resource-guide" aria-labelledby="analysisGuideTitle">
+                </div>
+                <section class="analysis-resource-guide" aria-labelledby="analysisGuideTitle">
                 <h2 id="analysisGuideTitle">분석 전 확인해 주세요</h2>
                 <details>
                     <summary>분석 항목과 결과 해석</summary>
@@ -216,16 +218,13 @@
                     <a href="/seo/driver-slice-gyojung">드라이버 슬라이스 교정</a>
                 </nav>
             </section>
+            </div>
 
             <footer class="site-footer">
                 <div class="site-footer__inner">
                     <div class="contact-links">
-                        <button id="contactBtn" class="contact-link" onclick="openContactModal()" style="cursor: pointer; font-family: inherit;">
-                            <span class="contact-icon">📞</span> 문의하기
-                        </button>
-                        <button id="installBtn" class="contact-link" onclick="installApp()" style="cursor: pointer; font-family: inherit; margin-left: 10px;">
-                            <span class="contact-icon">⬇️</span> 앱 설치
-                        </button>
+                        <button type="button" id="contactBtn" class="contact-link" onclick="openContactModal()"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>문의하기</span></button>
+                        <button type="button" id="installBtn" class="contact-link" onclick="installApp()"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg><span>앱 설치</span></button>
                     </div>
                     <p class="copyright">© 2026 ArcherLab. All rights reserved.</p>
                     <p class="policy-links"><a href="/terms">이용약관</a></p>
@@ -236,19 +235,19 @@
 	</main>
 
     <!-- Contact Modal -->
-    <div id="contactModal" class="modal-overlay">
+    <div id="contactModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
         <div class="modal-container contact-modal-container">
             <div class="modal-header">
-                <h3 class="modal-title">문의하기</h3>
-                <button class="modal-close" onclick="closeContactModal()">&times;</button>
+                <h3 id="contactModalTitle" class="modal-title">문의하기</h3>
+                <button type="button" class="modal-close" aria-label="닫기" onclick="closeContactModal()">&times;</button>
             </div>
             <div class="modal-body">
                 <div class="contact-options">
                     <a href="https://open.kakao.com/o/pF6xil6h" target="_blank" rel="noopener noreferrer" class="contact-option kakao">
-                        <span class="contact-icon">💬</span> 카카오톡 오픈채팅
+                        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>카카오톡 오픈채팅</span>
                     </a>
                     <a href="mailto:archerlab@archerlab.dev" class="contact-option email">
-                        <span class="contact-icon">📧</span> 이메일 보내기
+                        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>이메일 보내기</span>
                     </a>
                 </div>
             </div>
@@ -266,6 +265,13 @@
             if (e.target === this) {
                 closeContactModal();
             }
+        });
+        document.addEventListener('keydown', function(e) {
+            if (e.key !== 'Escape') return;
+            closeContactModal();
+            var gm = document.getElementById('guideModal');
+            if (gm && gm.style.display === 'flex') { gm.style.display = 'none'; document.body.style.overflow = 'auto'; }
+            if (typeof closeModal === 'function') closeModal();
         });
 
         let deferredPrompt;
@@ -312,52 +318,47 @@
     </script>
 
     <!-- Result Modal -->
-    <div id="resultModal" class="modal-overlay">
+    <div id="resultModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
         <div class="modal-container">
             <div class="modal-header">
                 <h3 id="modalTitle" class="modal-title">스윙 분석 결과</h3>
-                <button id="modalCloseBtn" class="modal-close" onclick="closeModal()">&times;</button>
+                <button type="button" id="modalCloseBtn" class="modal-close" aria-label="닫기" onclick="closeModal()">&times;</button>
             </div>
             <div id="modalBody" class="modal-body">
                 <!-- Analysis content will be injected here -->
             </div>
-            <button id="scrollTopBtn" title="맨 위로">↑</button>
+            <button type="button" id="scrollTopBtn" aria-label="맨 위로" title="맨 위로">↑</button>
             <div id="modalFooter" class="modal-footer">
-                <button class="share-btn share-kakao" onclick="shareKakao()" style="margin-right: 10px;">
-                    💬 카카오톡 공유
-                </button>
-                <button class="share-btn share-copy" onclick="copyResult()">
-                    📋 결과 복사
-                </button>
+                <button type="button" class="share-btn share-kakao" onclick="shareKakao()">카카오톡 공유</button>
+                <button type="button" class="share-btn share-copy" onclick="copyResult()">결과 복사</button>
             </div>
         </div>
     </div>
 
     <!-- Guide Modal -->
-    <div id="guideModal" class="modal-overlay">
+    <div id="guideModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle">
         <div class="modal-container guide-container">
             <div class="modal-header">
-                <h3 class="modal-title">이용 안내</h3>
-                <button id="guideCloseBtn" class="modal-close">&times;</button>
+                <h3 id="guideModalTitle" class="modal-title">이용 안내</h3>
+                <button type="button" id="guideCloseBtn" class="modal-close" aria-label="닫기">&times;</button>
             </div>
             <div class="modal-body guide-body">
                 <div class="guide-section">
-                    <h4>🤖 골프 스윙 분석이란?</h4>
+                    <h4>골프 스윙 분석이란?</h4>
                     <p>멀티모달 AI가 영상에서 확인 가능한 프레임을 살펴보고 <strong>어드레스, 백스윙, 임팩트 구간, 피니시</strong>의 관찰 포인트를 정리합니다.</p>
                     <p>카메라 각도, 조명, 프레임 속도에 따라 결과가 달라질 수 있으며 보이지 않는 클럽·볼 데이터는 직접 측정하지 않습니다.</p>
                 </div>
                 <div class="guide-section">
-                    <h4>📊 점수는 어떻게 봐야 하나요?</h4>
+                    <h4>점수는 어떻게 봐야 하나요?</h4>
                     <p>점수는 한 영상 안에서 관찰된 자세와 균형을 요약한 <strong>상대적 AI 추정치</strong>입니다. 공인 지표나 프로 레슨의 진단, 핸디캡을 대신하지 않습니다.</p>
                     <div class="guide-sub-text">
-                        <span class="guide-icon">💡</span>
                         <div class="guide-content">
                             같은 각도와 조명으로 반복 촬영한 뒤 한 번에 한 가지 동작의 변화를 비교하는 용도로 활용해 보세요.
                         </div>
                     </div>
                 </div>
                 <div class="guide-section">
-                    <h4>💡 이용 방법</h4>
+                    <h4>이용 방법</h4>
                     <ol>
                         <li><strong>클럽 선택</strong>: 드라이버, 우드/유틸, 아이언, 웨지 중 선택</li>
                         <li><strong>영상 선택</strong>: 분석할 영상을 고르거나, 이 칸으로 끌어다 놓습니다</li>
@@ -365,7 +366,7 @@
                     </ol>
                 </div>
                 <div class="guide-section">
-                    <h4>⚠️ 권장 사항</h4>
+                    <h4>권장 사항</h4>
                     <ul>
                         <li>머리부터 발끝까지 전신이 잘 보이는 영상을 권장합니다.</li>
                         <li>측면 촬영 시 타겟 라인과 평행하게 촬영해야 정확한 플레인 분석이 가능합니다.</li>
@@ -378,7 +379,7 @@
         </div>
     </div>
 
-    <script src="assets/js/custom-select.js?v=1.0.3"></script>
+    <script src="assets/js/custom-select.js?v=20261209-v2"></script>
     <script src="assets/js/analysis-bg.js?v=20260730-seo"></script>
     <script>
         const ANALYSIS_CONFIG = {

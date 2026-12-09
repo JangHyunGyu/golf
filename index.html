@@ -29,7 +29,7 @@
 	<meta name="twitter:description" content="영상 기반 AI 골프 스윙 분석 도구와 연습 가이드를 제공합니다." />
 	<meta name="twitter:image" content="https://golf.archerlab.dev/assets/images/social/golf-representative.png">
 	<meta name="twitter:image:alt" content="Golf swing analysis with body tracking on a driving range">
-	<meta name="theme-color" content="#e1f5fe" />
+	<meta name="theme-color" content="#f4f1e8" />
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -37,9 +37,9 @@
 	<link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
     <link rel="stylesheet" as="style" crossorigin href="assets/vendor/pretendard/pretendard.css" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" as="style" crossorigin href="assets/vendor/pretendard/pretendard.css" /></noscript>
-	<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="assets/css/style.css?v=20260730-seo">
-    <link rel="stylesheet" href="assets/css/landing-page.css?v=20261101-privacy">
+	<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="assets/css/style.css?v=20261209-v2">
+    <link rel="stylesheet" href="assets/css/landing-page.css?v=20261209-v2">
 	<script type="application/ld+json">
 	{
 		"@context": "https://schema.org",
@@ -101,7 +101,7 @@
 	</script>
 
     <link rel="manifest" href="manifest.json">
-    <script src="assets/js/landing-page.js?v=1.0.4" defer></script>
+    <script src="assets/js/landing-page.js?v=20261209-v2" defer></script>
 <script src="assets/js/ga-engagement.js?v=20260618-engagement" defer></script>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -110,19 +110,22 @@
   <script src="/assets/js/archerlab-session.js" defer data-archerlab-account data-account-theme="golf"></script>
     <meta property="og:image:secure_url" content="https://golf.archerlab.dev/assets/images/social/golf-representative.png">
     <meta property="og:image:type" content="image/png">
-<link rel="stylesheet" href="/assets/css/privacy-links.css?v=20261101-privacy">
+<link rel="stylesheet" href="/assets/css/privacy-links.css?v=20261209-v2">
 </head>
 
 <body>
 	<header class="site-header" role="banner">
 		<div class="site-header__inner">
 			<div class="site-header__left">
-				<a href="https://archerlab.dev" target="_blank" rel="noopener noreferrer" class="archerlab-link" title="ArcherLab">🏹 ArcherLab</a>
+				<a href="https://archerlab.dev" target="_blank" rel="noopener noreferrer" class="archerlab-link" title="ArcherLab" aria-label="ArcherLab">
+					<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5 5 19"/><path d="M9 5h10v10"/></svg>
+					<span>ArcherLab</span>
+				</a>
 				<h1 style="margin:0; display:contents;"><a class="brand" href="/">
 					AI 골프 스윙 진단
 				</a></h1>
 			</div>
-            <div style="display:flex;align-items:center;gap:8px"><nav class="site-nav" aria-label="언어 선택">
+            <div class="site-header__right"><nav class="site-nav" aria-label="언어 선택">
                 <a class="site-nav__link is-active" href="/">KR</a>
                 <a class="site-nav__link" href="index-en">EN</a>
                 <a class="site-nav__link" href="index-jp">JP</a>
@@ -133,11 +136,19 @@
 	<main id="main" class="page" role="main">
         <div class="hub-container">
             <a href="analysis" class="hub-card">
-                <div class="mobile-shine"></div>
-                <div class="spotlight-border"></div>
-                <div class="hub-icon">🏌️‍♂️</div>
-                <div class="hub-title">골프 스윙 영상 분석</div>
+                <div class="hub-card__media" aria-hidden="true">
+                    <img src="assets/images/golf-hero-fairway.webp" alt="" loading="eager" decoding="async">
+                </div>
+                <div class="hub-card__body">
+                    <div class="hub-card__copy">
+                        <span class="hub-rule" aria-hidden="true"></span>
+                        <div class="hub-title">골프 스윙 영상 분석</div>
                 <div class="hub-desc">올린 영상으로<br>스윙 자세와 템포를 봅니다</div>
+                    </div>
+                    <span class="hub-arrow" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </span>
+                </div>
             </a>
         </div>
 	</main>
@@ -145,11 +156,13 @@
     <footer class="site-footer">
         <div class="site-footer__inner">
             <div class="contact-links">
-                <button id="contactBtn" class="contact-link" onclick="openContactModal()" style="cursor: pointer; font-family: inherit;">
-                    <span class="contact-icon">📞</span> 문의하기
+                <button type="button" id="contactBtn" class="contact-link" onclick="openContactModal()">
+                    <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    <span>문의하기</span>
                 </button>
-                <button id="installBtn" class="contact-link" onclick="installApp()" style="cursor: pointer; font-family: inherit; margin-left: 10px;">
-                    <span class="contact-icon">⬇️</span> 앱 설치
+                <button type="button" id="installBtn" class="contact-link" onclick="installApp()">
+                    <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+                    <span>앱 설치</span>
                 </button>
             </div>
             <p class="copyright">© 2026 ArcherLab. All rights reserved.</p>
@@ -159,19 +172,21 @@
 </footer>
 
     <!-- Contact Modal -->
-    <div id="contactModal" class="modal-overlay">
+    <div id="contactModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
         <div class="modal-container contact-modal-container">
             <div class="modal-header">
-                <h3 class="modal-title">문의하기</h3>
-                <button class="modal-close" onclick="closeContactModal()">&times;</button>
+                <h3 id="contactModalTitle" class="modal-title">문의하기</h3>
+                <button type="button" class="modal-close" aria-label="닫기" onclick="closeContactModal()">&times;</button>
             </div>
             <div class="modal-body">
                 <div class="contact-options">
                     <a href="https://open.kakao.com/o/pF6xil6h" target="_blank" rel="noopener noreferrer" class="contact-option kakao">
-                        <span class="contact-icon">💬</span> 카카오톡 오픈채팅
+                        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        <span>카카오톡 오픈채팅</span>
                     </a>
                     <a href="mailto:archerlab@archerlab.dev" class="contact-option email">
-                        <span class="contact-icon">📧</span> 이메일 보내기
+                        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                        <span>이메일 보내기</span>
                     </a>
                 </div>
             </div>
@@ -187,6 +202,11 @@
         }
         document.getElementById('contactModal').addEventListener('click', function(e) {
             if (e.target === this) {
+                closeContactModal();
+            }
+        });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
                 closeContactModal();
             }
         });
