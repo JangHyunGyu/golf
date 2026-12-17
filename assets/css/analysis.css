@@ -49,6 +49,78 @@ body {
   z-index: 1;
 }
 
+.analysis-topbar {
+  position: relative;
+  z-index: 100;
+  width: 100%;
+  max-width: 1120px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: nowrap;
+  margin-bottom: 10px;
+}
+
+.analysis-topbar__right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  flex-wrap: nowrap;
+}
+
+.analysis-topbar .home-nav,
+.analysis-topbar .lang-switcher {
+  position: static !important;
+  top: auto;
+  left: auto;
+  right: auto;
+}
+
+.analysis-topbar__right > [data-archerlab-account-slot] {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  --al-min-height: 38px;
+  --al-compact-size: 36px;
+}
+
+@media (max-width: 420px) {
+  .site-main {
+    padding-left: max(10px, env(safe-area-inset-left));
+    padding-right: max(10px, env(safe-area-inset-right));
+  }
+  .analysis-topbar {
+    gap: 4px;
+  }
+  .analysis-topbar__right {
+    gap: 4px;
+  }
+  .analysis-topbar .home-btn {
+    min-height: 34px;
+    padding: 0 9px;
+    font-size: 0.74rem;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  .analysis-topbar .lang-switcher {
+    gap: 2px;
+    padding: 2px;
+  }
+  .analysis-topbar .lang-link {
+    min-height: 28px;
+    min-width: 28px;
+    padding: 0 7px;
+    font-size: 0.72rem;
+  }
+  .analysis-topbar__right > [data-archerlab-account-slot] {
+    --al-min-height: 34px;
+    --al-compact-size: 34px;
+    --al-font-size: 11px;
+  }
+}
+
 .home-nav {
   position: fixed;
   top: max(16px, env(safe-area-inset-top));

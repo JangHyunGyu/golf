@@ -111,15 +111,16 @@ summary:focus-visible,
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
+  gap: 10px;
+  flex-wrap: nowrap;
 }
 
 .site-header__left {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   min-width: 0;
+  flex: 1 1 auto;
 }
 
 .site-header__right {
@@ -127,13 +128,22 @@ summary:focus-visible,
   align-items: center;
   gap: 8px;
   margin-left: auto;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
   justify-content: flex-end;
+}
+
+.site-header__right > [data-archerlab-account-slot] {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  --al-min-height: 36px;
+  --al-compact-size: 36px;
 }
 
 .brand {
   font-family: var(--font-heading);
-  font-size: clamp(1.04rem, 2.2vw, 1.32rem);
+  font-size: clamp(0.95rem, 2.2vw, 1.32rem);
   font-weight: 750;
   letter-spacing: -0.02em;
   line-height: 1.25;
@@ -141,8 +151,9 @@ summary:focus-visible,
   display: inline-flex;
   align-items: center;
   min-height: 36px;
-  white-space: normal;
-  word-break: keep-all;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .brand::after {
@@ -419,17 +430,69 @@ summary:focus-visible,
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 560px) {
   .site-header__inner {
-    padding: 12px max(16px, env(safe-area-inset-right)) 12px max(16px, env(safe-area-inset-left));
+    padding: 10px max(12px, env(safe-area-inset-right)) 10px max(12px, env(safe-area-inset-left));
+    gap: 6px;
+  }
+
+  .site-header__left {
+    gap: 6px;
+  }
+
+  .archerlab-link {
+    width: 34px;
+    min-width: 34px;
+    min-height: 34px;
+    height: 34px;
+    padding: 0;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .archerlab-link span {
+    display: none;
   }
 
   .brand {
-    font-size: 1.04rem;
+    font-size: 0.94rem;
+    min-height: 34px;
+  }
+
+  .site-header__right {
+    gap: 5px;
+  }
+
+  .site-nav {
+    padding: 2px;
+    gap: 2px;
+  }
+
+  .site-nav__link {
+    min-height: 30px;
+    padding: 0 7px;
+    font-size: 0.72rem;
+  }
+
+  .site-header__right > [data-archerlab-account-slot] {
+    --al-min-height: 34px;
+    --al-compact-size: 34px;
+    --al-font-size: 11px;
   }
 
   .contact-links {
     gap: 8px;
+  }
+}
+
+@media (max-width: 360px) {
+  .brand {
+    font-size: 0.86rem;
+  }
+
+  .site-nav__link {
+    padding: 0 5px;
+    font-size: 0.68rem;
   }
 }
 

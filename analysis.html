@@ -146,7 +146,6 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script src="assets/js/immersive.js?v=20260916-immersive-disabled-v1" defer></script>
   <script src="/assets/js/archerlab-session.js" defer data-archerlab-account data-account-theme="golf" data-account-position="top-right"></script>
-  <script src="/assets/js/account-badge-clearance.js?v=20261203-v5" defer data-targets=".lang-switcher" data-row=".home-nav" data-push=".analysis-container"></script>
     <meta property="og:image:secure_url" content="https://golf.archerlab.dev/assets/images/social/golf-representative.png">
     <meta property="og:image:type" content="image/png">
 <link rel="stylesheet" href="/assets/css/privacy-links.css?v=20261209-v2">
@@ -155,14 +154,19 @@
 <body>
 
 	<main class="site-main">
-        <div class="home-nav">
+        <header class="analysis-topbar">
+            <div class="home-nav">
             <a href="/" class="home-btn"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span class="home-text">HOME</span></a>
         </div>
-        <nav class="lang-switcher" aria-label="언어 선택">
+        <div class="analysis-topbar__right">
+                <nav class="lang-switcher" aria-label="언어 선택">
             <a href="analysis" class="lang-link active">KR</a>
             <a href="analysis-en" class="lang-link">EN</a>
             <a href="analysis-jp" class="lang-link">JP</a>
         </nav>
+                <span data-archerlab-account-slot></span>
+            </div>
+        </header>
         <div class="analysis-container">
             <div class="studio-layout">
                 <div class="studio-hero">
