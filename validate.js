@@ -103,7 +103,7 @@ if (fileExistsAt('assets/vendor/pretendard/PretendardVariable.woff2')) {
     fail('Pretendard font source is MISSING');
 }
 
-if (fileExistsAt('vite.config.js') && /assets\/vendor\/\*\*\//.test(readFile('vite.config.js').replace(/\\/g, '/'))) {
+if (fileExistsAt('vite.config.js') && /src:\s*['"]assets\/vendor(?:\/\*\*\/\*)?['"]/.test(readFile('vite.config.js').replace(/\\/g, '/'))) {
     pass('vite build copies assets/vendor');
 } else {
     fail('vite build does not copy assets/vendor');
