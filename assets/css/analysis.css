@@ -86,40 +86,6 @@ body {
   --al-compact-size: 36px;
 }
 
-@media (max-width: 420px) {
-  .site-main {
-    padding-left: max(10px, env(safe-area-inset-left));
-    padding-right: max(10px, env(safe-area-inset-right));
-  }
-  .analysis-topbar {
-    gap: 4px;
-  }
-  .analysis-topbar__right {
-    gap: 4px;
-  }
-  .analysis-topbar .home-btn {
-    min-height: 34px;
-    padding: 0 9px;
-    font-size: 0.74rem;
-    gap: 4px;
-    white-space: nowrap;
-  }
-  .analysis-topbar .lang-switcher {
-    gap: 2px;
-    padding: 2px;
-  }
-  .analysis-topbar .lang-link {
-    min-height: 28px;
-    min-width: 28px;
-    padding: 0 7px;
-    font-size: 0.72rem;
-  }
-  .analysis-topbar__right > [data-archerlab-account-slot] {
-    --al-min-height: 34px;
-    --al-compact-size: 34px;
-    --al-font-size: 11px;
-  }
-}
 
 .home-nav {
   position: fixed;
@@ -427,7 +393,59 @@ select:is(:hover, :focus-visible) {
 }
 
 #videoInput {
-  display: none;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.upload-area:has(#videoInput:focus-visible) .upload-btn-label {
+  outline: 3px solid var(--secondary-color, #1e5631);
+  outline-offset: 3px;
+}
+
+.modal-status-note {
+  font-size: 0.85rem;
+  color: var(--text-muted, #4a554e);
+  text-align: center;
+  margin-top: 20px;
+}
+
+.modal-status-warning {
+  color: #9a3412;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.modal-status-primary {
+  text-align: center;
+  font-weight: 700;
+  color: var(--secondary-color, #144d2a);
+}
+
+.modal-status-muted {
+  font-size: 0.9rem;
+  color: var(--text-muted, #4a554e);
+  text-align: center;
+}
+
+.modal-status-error {
+  color: #991b1b;
+  font-weight: 600;
+}
+
+.modal-status-rejected {
+  text-align: center;
+  color: #9a3412;
+  font-size: 1.05rem;
+  font-weight: 600;
+  padding: 2rem 1rem;
 }
 
 #analyzeBtn {
@@ -859,5 +877,40 @@ select:is(:hover, :focus-visible) {
 
   .modal-footer .share-btn {
     flex: 1 1 140px;
+  }
+}
+
+@media (max-width: 420px) {
+  .site-main {
+    padding-left: max(10px, env(safe-area-inset-left));
+    padding-right: max(10px, env(safe-area-inset-right));
+  }
+  .analysis-topbar {
+    gap: 4px;
+  }
+  .analysis-topbar__right {
+    gap: 4px;
+  }
+  .analysis-topbar .home-btn {
+    min-height: 34px;
+    padding: 0 9px;
+    font-size: 0.74rem;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  .analysis-topbar .lang-switcher {
+    gap: 2px;
+    padding: 2px;
+  }
+  .analysis-topbar .lang-link {
+    min-height: 28px;
+    min-width: 28px;
+    padding: 0 7px;
+    font-size: 0.72rem;
+  }
+  .analysis-topbar__right > [data-archerlab-account-slot] {
+    --al-min-height: 34px;
+    --al-compact-size: 34px;
+    --al-font-size: 11px;
   }
 }

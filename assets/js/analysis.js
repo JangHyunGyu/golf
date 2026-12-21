@@ -185,7 +185,7 @@ const dropZone = document.getElementById('dropZone');
 
 // Modal Elements
 const resultModal = document.getElementById('resultModal');
-const modalContainer = document.querySelector('.modal-container');
+const modalContainer = resultModal ? resultModal.querySelector('.modal-container') : null;
 const modalBody = document.getElementById('modalBody');
 const modalTitle = document.getElementById('modalTitle');
 const modalFooter = document.getElementById('modalFooter');
@@ -210,8 +210,64 @@ function escapeHtml(text) {
 
 function highlightScores(escaped, unit) {
     const safeUnit = String(unit || "점").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    const pattern = new RegExp(`(^|[^\\d.])(\\d{1,2}\\.\\d{1,2})(?![\\d.])(?:\\s*${safeUnit})?`, "g");
+    const pattern = new RegExp(`(^|[^\\d.])(\\d{1,2}\\.\\d{1,2})(?![\\d.])\\s*${safeUnit}`, "g");
     return escaped.replace(pattern, `$1<span class="score">$2${unit}</span>`);
+}
+
+function formatScoreDisplay(rawScore, unit, decimals = 1) {
+    const parsed = (rawScore === null || rawScore === undefined || rawScore === '') ? NaN : parseFloat(String(rawScore));
+    if (Number.isFinite(parsed)) return `${parsed.toFixed(decimals)}${unit}`;
+    return escapeHtml(rawScore != null && String(rawScore).trim() ? String(rawScore) : 'N/A');
+}
+
+function formatAnalysisPlainText(content) {
+    let data;
+    try {
+        data = parseAnalysisPayload(content);
+    } catch (_) {
+        return String(content || '').trim();
+    }
+    if (!data || typeof data !== 'object' || Array.isArray(data) || (!data.rejected && !data.summary && !Array.isArray(data.detailScores))) {
+        return String(content || '').trim();
+    }
+    const msg = ANALYSIS_CONFIG.messages;
+    const unit = msg.scoreUnit || '점';
+    if (data.rejected) return ANALYSIS_CLIENT_MESSAGES.rejection;
+    const lines = [];
+    lines.push(`1. ${msg.sectionSummary || '총평'}`);
+    lines.push(`- ${msg.labelStrengths || '장점'}: ${(data.summary && data.summary.strengths) || ''}`);
+    lines.push(`- ${msg.labelWeaknesses || '단점 및 개선점'}: ${(data.summary && data.summary.weaknesses) || ''}`);
+    lines.push('');
+    lines.push(`2. ${msg.sectionDetail || '항목별 분석'}`);
+    if (Array.isArray(data.detailScores)) {
+        data.detailScores.forEach((item, i) => {
+            if (!item || typeof item !== 'object') return;
+            const parsed = (item.score === null || item.score === undefined || item.score === '') ? NaN : parseFloat(String(item.score));
+            const s = Number.isFinite(parsed) ? `${parsed.toFixed(1)}${unit}` : String(item.score || 'N/A');
+            lines.push(`${i + 1}. ${item.name || ''}: ${s}`);
+            if (item.comment) lines.push(`   ${item.comment}`);
+        });
+    }
+    lines.push('');
+    lines.push(`3. ${msg.sectionOverall || '종합 평점 및 등급'}`);
+    const op = (data.overallScore === null || data.overallScore === undefined || data.overallScore === '') ? NaN : parseFloat(String(data.overallScore));
+    lines.push(`- ${msg.labelScore || '종합 점수'}: ${Number.isFinite(op) ? `${op.toFixed(2)}${unit}` : String(data.overallScore || 'N/A')}`);
+    if (data.grade) lines.push(`- ${msg.labelGrade || '등급'}: ${data.grade}`);
+    lines.push('');
+    lines.push(`4. ${msg.sectionLesson || '다음에 해볼 한 가지'}`);
+    lines.push(String(data.onePointLesson || '').trim());
+    return lines.join('\n').trim();
+}
+
+async function fetchWithTimeout(url, options = {}, timeoutMs = 30000) {
+    if (typeof AbortController !== 'function') return fetch(url, options);
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+        return await fetch(url, { ...options, signal: controller.signal });
+    } finally {
+        clearTimeout(timer);
+    }
 }
 
 function parseAnalysisPayload(content) {
@@ -279,14 +335,15 @@ function renderJsonAnalysis(content) { var __oc0, __oc1;
         return null; // Not JSON, fallback to markdown
     }
 
-    if (!data || typeof data !== 'object') return null;
+    if (!data || typeof data !== 'object' || Array.isArray(data)) return null;
+    if (!data.rejected && !data.summary && !Array.isArray(data.detailScores)) return null;
 
     const msg = ANALYSIS_CONFIG.messages;
     const unit = msg.scoreUnit || '점';
 
     // Rejected
     if (data.rejected) {
-        return `<p style="text-align:center; color:#ff9800; font-size:1.1rem; padding:2rem 1rem;">${escapeHtml(ANALYSIS_CLIENT_MESSAGES.rejection)}</p>`;
+        return `<p class="modal-status-rejected">${escapeHtml(ANALYSIS_CLIENT_MESSAGES.rejection)}</p>`;
     }
 
     let html = '';
@@ -302,8 +359,9 @@ function renderJsonAnalysis(content) { var __oc0, __oc1;
     html += `<h3>2. ${escapeHtml(msg.sectionDetail || '항목별 분석')}</h3>`;
     if (data.detailScores && Array.isArray(data.detailScores)) {
         data.detailScores.forEach((item, i) => {
+            if (!item || typeof item !== 'object') return;
             html += `<div style="margin-bottom:1.2rem;">`;
-            html += `<p style="margin:0 0 0.3rem 0;"><strong>${i + 1}. ${escapeHtml(item.name)}</strong>: <span class="score">${Number(item.score).toFixed(1)}${unit}</span></p>`;
+            html += `<p style="margin:0 0 0.3rem 0;"><strong>${i + 1}. ${escapeHtml(item.name || '')}</strong>: <span class="score">${formatScoreDisplay(item.score, unit, 1)}</span></p>`;
             html += `<p style="margin:0 0 0 1rem; line-height:1.7;">${highlightText(item.comment || '')}</p>`;
             html += `</div>`;
         });
@@ -312,7 +370,7 @@ function renderJsonAnalysis(content) { var __oc0, __oc1;
     // 3. Overall Score & Grade
     html += `<h3>3. ${escapeHtml(msg.sectionOverall || '종합 평점 및 등급')}</h3>`;
     html += `<ul>`;
-    html += `<li><strong>${escapeHtml(msg.labelScore || '종합 점수')}:</strong> <span class="score">${Number(data.overallScore || 0).toFixed(2)}${unit}</span></li>`;
+    html += `<li><strong>${escapeHtml(msg.labelScore || '종합 점수')}:</strong> <span class="score">${formatScoreDisplay(data.overallScore, unit, 2)}</span></li>`;
     html += `<li><strong>${escapeHtml(msg.labelGrade || '등급')}:</strong> ${escapeHtml(data.grade || '')}</li>`;
     html += `</ul>`;
 
@@ -331,9 +389,24 @@ function renderMarkdownFallback(content) {
         formattedContent = escapeHtml(content).replace(/\n/g, '<br>');
     }
     const unit = ANALYSIS_CONFIG.messages.scoreUnit || '점';
-    // Highlight timestamps
-    formattedContent = formattedContent.replace(/\[(\d{2}:\d{2}(?:\s*[~-]\s*\d{2}:\d{2})?)\]/g, '<span class="timestamp">[$1]</span>');
-    return highlightScores(formattedContent, unit);
+    const template = document.createElement('template');
+    template.innerHTML = formattedContent;
+    const walker = document.createTreeWalker(template.content, NodeFilter.SHOW_TEXT);
+    const textNodes = [];
+    let current;
+    while ((current = walker.nextNode())) textNodes.push(current);
+    textNodes.forEach((node) => {
+        const val = node.nodeValue || '';
+        const escaped = escapeHtml(val);
+        const withTs = escaped.replace(/\[(\d{2}:\d{2}(?:\s*[~-]\s*\d{2}:\d{2})?)\]/g, '<span class="timestamp">[$1]</span>');
+        const next = highlightScores(withTs, unit);
+        if (next !== escaped) {
+            const span = document.createElement('span');
+            span.innerHTML = next;
+            node.replaceWith(...span.childNodes);
+        }
+    });
+    return template.innerHTML;
 }
 // --- End JSON Analysis Renderer ---
 
@@ -352,16 +425,23 @@ dropZone.addEventListener('dragover', (e) => {
 
 dropZone.addEventListener('dragleave', (e) => {
     e.preventDefault();
-    dropZone.style.borderColor = 'rgba(0, 0, 0, 0.1)';
+    dropZone.style.borderColor = '';
 });
 
 dropZone.addEventListener('drop', (e) => {
     e.preventDefault();
-    dropZone.style.borderColor = 'rgba(0, 0, 0, 0.1)';
+    dropZone.style.borderColor = '';
+    if (isAnalyzing) return;
     if (e.dataTransfer.files.length > 0) {
         videoInput.files = e.dataTransfer.files;
         handleFileSelect();
     }
+});
+
+dropZone.addEventListener('click', (e) => {
+    if (isAnalyzing) return;
+    if (e.target.closest('label') || e.target === videoInput) return;
+    videoInput.click();
 });
 
 analyzeBtn.addEventListener('click', runAnalysis);
@@ -381,13 +461,13 @@ guideBtn.addEventListener('click', () => {
 
 guideCloseBtn.addEventListener('click', () => {
     guideModal.style.display = 'none';
-    document.body.style.overflow = 'auto';
+    document.body.style.overflow = '';
 });
 
 guideModal.addEventListener('click', (e) => {
     if (e.target === guideModal) {
         guideModal.style.display = 'none';
-        document.body.style.overflow = 'auto';
+        document.body.style.overflow = '';
     }
 });
 
@@ -406,6 +486,7 @@ scrollTopBtn.addEventListener('click', () => {
 // Functions
 
 function handleFileSelect() {
+    if (isAnalyzing) return;
     const file = videoInput.files[0];
     if (file) {
         const sizeInMB = (file.size / (1024 * 1024)).toFixed(2);
@@ -446,6 +527,7 @@ async function uploadVideoInChunks(apiUrl, file, session, onProgress) {
     const chunkBytes = Number(session.chunkBytes) || 10 * 1024 * 1024;
     const partCount = Math.ceil(file.size / chunkBytes);
     const startedAt = Date.now();
+    const uploadedParts = [];
 
     for (let partNumber = 1; partNumber <= partCount; partNumber++) {
         const start = (partNumber - 1) * chunkBytes;
@@ -454,7 +536,7 @@ async function uploadVideoInChunks(apiUrl, file, session, onProgress) {
 
         for (let attempt = 1; attempt <= 3 && !uploaded; attempt++) {
             try {
-                await new Promise((resolve, reject) => {
+                const partMeta = await new Promise((resolve, reject) => {
                     const xhr = new XMLHttpRequest();
                     xhr.open("POST", analysisApiUrl(apiUrl, "upload_part"));
                     xhr.setRequestHeader("Content-Type", session.mimeType || videoMimeType(file) || "video/mp4");
@@ -474,13 +556,20 @@ async function uploadVideoInChunks(apiUrl, file, session, onProgress) {
                         });
                     };
                     xhr.onload = () => {
-                        if (xhr.status >= 200 && xhr.status < 300) resolve();
+                        if (xhr.status >= 200 && xhr.status < 300) {
+                            let meta = null;
+                            try { meta = JSON.parse(xhr.responseText || '{}'); } catch (_) {}
+                            resolve(meta);
+                        }
                         else reject(new Error(xhrApiError(xhr, "uploadPartFailed", { part: partNumber })));
                     };
                     xhr.onerror = () => reject(new Error(analysisMessage("uploadNetwork", { part: partNumber })));
                     xhr.ontimeout = () => reject(new Error(analysisMessage("uploadTimeout", { part: partNumber })));
                     xhr.send(chunk);
                 });
+                if (partMeta && Number.isInteger(partMeta.partNumber) && typeof partMeta.etag === 'string' && partMeta.etag.trim()) {
+                    uploadedParts.push({ partNumber: partMeta.partNumber, etag: partMeta.etag.trim() });
+                }
                 uploaded = true;
             } catch (error) {
                 if (attempt === 3) throw error;
@@ -489,14 +578,14 @@ async function uploadVideoInChunks(apiUrl, file, session, onProgress) {
         }
     }
 
-    const completeRes = await fetch(analysisApiUrl(apiUrl, "complete_upload"), {
+    const completeRes = await fetchWithTimeout(analysisApiUrl(apiUrl, "complete_upload"), {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
             "X-Upload-Token": session.uploadToken,
         },
-        body: "{}",
-    });
+        body: JSON.stringify({ parts: uploadedParts }),
+    }, 30000);
     if (!completeRes.ok) {
         throw new Error(await responseApiError(completeRes, "uploadCompletionFailed"));
     }
@@ -510,6 +599,7 @@ async function runAnalysis() { var __oc2, __oc3, __oc4;
 
     isAnalyzing = true;
     latestAnalysisResult = "";
+    currentAnalysisId = null;
 
     // UI State Change
     analyzeBtn.disabled = true;
@@ -540,7 +630,7 @@ async function runAnalysis() { var __oc2, __oc3, __oc4;
             console.log("Step 1: Init");
             setModalStep('step-init');
             modalBody.innerHTML = `<p>${ANALYSIS_CONFIG.messages.stepInit}</p>`;
-            const initRes = await fetch(analysisApiUrl(API_URL, "init"), {
+            const initRes = await fetchWithTimeout(analysisApiUrl(API_URL, "init"), {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
@@ -548,7 +638,7 @@ async function runAnalysis() { var __oc2, __oc3, __oc4;
                     numBytes: file.size,
                     displayName: file.name
                 })
-            });
+            }, 30000);
             
             if (!initRes.ok) {
                 throw new Error(await responseApiError(initRes, "initFailed"));
@@ -564,9 +654,9 @@ async function runAnalysis() { var __oc2, __oc3, __oc4;
                 <div class="progress-container">
                     <div class="progress-bar" id="progressBar"></div>
                 </div>
-                <p style="font-size: 0.85rem; color: rgba(255,255,255,0.5); text-align:center; margin-top: 20px;">
+                <p class="modal-status-note">
                     ${ANALYSIS_CONFIG.messages.uploadWarning}
-                    <br><span style="color: #ffcc00; font-size: 0.8rem;">${ANALYSIS_CONFIG.messages.networkWarning}</span>
+                    <br><span class="modal-status-warning">${ANALYSIS_CONFIG.messages.networkWarning}</span>
                 </p>
             `;
             const progressBar = modalBody.querySelector('#progressBar');
@@ -575,7 +665,9 @@ async function runAnalysis() { var __oc2, __oc3, __oc4;
                 requestAnimationFrame(() => {
                     if (progressBar) progressBar.style.width = `${percent}%`;
                     if (progressPercent) {
-                        const retry = attempt > 1 ? ` · retry ${attempt}/3` : '';
+                        const pageLang = (document.documentElement.lang || 'ko').slice(0, 2);
+                        const retryLabel = pageLang === 'ko' ? '재시도' : (pageLang === 'ja' ? '再試行' : 'retry');
+                        const retry = attempt > 1 ? ` · ${retryLabel} ${attempt}/3` : '';
                         progressPercent.textContent = `${percent}% (${speed.toFixed(1)} MB/s) · ${partNumber}/${partCount}${retry}`;
                     }
                 });
@@ -595,17 +687,17 @@ async function runAnalysis() { var __oc2, __oc3, __oc4;
         setModalStep('step-processing');
         modalBody.innerHTML = `
             <div class="loader-orbit"></div>
-            <p style="text-align:center; font-weight:bold; color:#41d1ff;">${ANALYSIS_CONFIG.messages.stepProcessing}</p>
-            <p style="font-size: 0.9rem; color: #888; text-align:center">${ANALYSIS_CONFIG.messages.waitMessage}</p>
+            <p class="modal-status-primary">${ANALYSIS_CONFIG.messages.stepProcessing}</p>
+            <p class="modal-status-muted">${ANALYSIS_CONFIG.messages.waitMessage}</p>
         `;
         
         let isReady = false;
         for (let i = 0; i < 60; i++) { // Max 2 mins
-            const checkRes = await fetch(analysisApiUrl(API_URL, "check_status"), {
+            const checkRes = await fetchWithTimeout(analysisApiUrl(API_URL, "check_status"), {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ fileName })
-            });
+            }, 30000);
             
             if (!checkRes.ok) throw new Error(await responseApiError(checkRes, "statusCheckFailed"));
             const statusData = await checkRes.json();
@@ -633,8 +725,8 @@ async function runAnalysis() { var __oc2, __oc3, __oc4;
                 <div></div><div></div><div></div><div></div><div></div>
                 <div></div><div></div><div></div><div></div><div></div>
             </div>
-            <p style="text-align:center; font-weight:bold; color:#d4af37;">${ANALYSIS_CONFIG.messages.stepAnalyzing}</p>
-            <p style="font-size: 0.9rem; color: #b0bec5; text-align:center">${ANALYSIS_CONFIG.messages.analyzeTimeWarning}</p>
+            <p class="modal-status-primary">${ANALYSIS_CONFIG.messages.stepAnalyzing}</p>
+            <p class="modal-status-muted">${ANALYSIS_CONFIG.messages.analyzeTimeWarning}</p>
         `;
 
         const genre = document.getElementById('danceGenre').value;
@@ -642,7 +734,7 @@ async function runAnalysis() { var __oc2, __oc3, __oc4;
         // Generate Prompt using the function injected from HTML
         const prompt = ANALYSIS_CONFIG.generatePrompt(genre);
 
-        const analyzeRes = await fetch(analysisApiUrl(API_URL, "analyze"), {
+        const analyzeRes = await fetchWithTimeout(analysisApiUrl(API_URL, "analyze"), {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
@@ -652,7 +744,7 @@ async function runAnalysis() { var __oc2, __oc3, __oc4;
                 genre: genre,
                 userPrompt: prompt
             })
-        });
+        }, 180000);
 
         if (!analyzeRes.ok) {
             throw new Error(await responseApiError(analyzeRes, "analysisFailed"));
@@ -671,24 +763,29 @@ async function runAnalysis() { var __oc2, __oc3, __oc4;
         let content = (((__oc4 = (__oc3 = (__oc2 = data.choices) === null || __oc2 === void 0 ? void 0 : __oc2[0]) === null || __oc3 === void 0 ? void 0 : __oc3.message) === null || __oc4 === void 0 ? void 0 : __oc4.content)) || ANALYSIS_CONFIG.messages.resultError;
         
         latestAnalysisResult = content;
+        let parsedPayload = null;
+        try { parsedPayload = parseAnalysisPayload(content); } catch (_) {}
+        const isRejected = !!(parsedPayload && typeof parsedPayload === 'object' && parsedPayload.rejected === true);
 
-        // Save Result
-        try {
-            const saveRes = await fetch(analysisApiUrl(API_URL, "save_result"), {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    result: content,
-                    genre: genre
-                })
-            });
-            if (saveRes.ok) {
-                const saveData = await saveRes.json();
-                currentAnalysisId = saveData.id;
-                console.log("Result saved with ID:", currentAnalysisId);
+        // Save Result (skip rejected videos)
+        if (!isRejected) {
+            try {
+                const saveRes = await fetchWithTimeout(analysisApiUrl(API_URL, "save_result"), {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        result: content,
+                        genre: genre
+                    })
+                }, 30000);
+                if (saveRes.ok) {
+                    const saveData = await saveRes.json();
+                    currentAnalysisId = saveData.id;
+                    console.log("Result saved with ID:", currentAnalysisId);
+                }
+            } catch (saveErr) {
+                console.warn("Failed to save result for sharing:", saveErr);
             }
-        } catch (saveErr) {
-            console.warn("Failed to save result for sharing:", saveErr);
         }
 
         // Render: try JSON first, fallback to markdown
@@ -697,17 +794,17 @@ async function runAnalysis() { var __oc2, __oc3, __oc4;
             formattedContent = renderMarkdownFallback(content);
         }
 
-        setModalStep('step-complete');
-        modalTitle.textContent = ANALYSIS_CONFIG.messages.resultTitle;
+        setModalStep(isRejected ? 'step-error' : 'step-complete');
+        modalTitle.textContent = isRejected ? ANALYSIS_CONFIG.messages.errorTitle : ANALYSIS_CONFIG.messages.resultTitle;
         modalBody.innerHTML = formattedContent;
-        modalFooter.style.display = 'flex';
+        modalFooter.style.display = isRejected ? 'none' : 'flex';
 
     } catch (error) {
         console.error(error);
         setModalStep('step-error');
         alert(`${ANALYSIS_CONFIG.messages.errorTitle}: ${error.message}`);
         modalTitle.textContent = ANALYSIS_CONFIG.messages.errorTitle;
-        modalBody.innerHTML = `<p style="color:red">${escapeHtml(error.message)}</p>`;
+        modalBody.innerHTML = `<p class="modal-status-error">${escapeHtml(error.message)}</p>`;
         modalFooter.style.display = 'none';
     } finally {
         // Gemma 분석이 끝나면 서버가 임시 동영상을 삭제하므로 업로드 캐시도 폐기합니다.
@@ -743,11 +840,14 @@ function shareKakao() {
                 }
                 shareKakao();
             } catch (e) {
-                alert('Kakao SDK Init Failed: ' + e.message);
+                const l = (document.documentElement.lang || 'ko').slice(0, 2);
+                const msg = l === 'ko' ? '카카오 SDK 초기화 실패: ' : (l === 'ja' ? 'Kakao SDK 初期化失敗: ' : 'Kakao SDK init failed: ');
+                alert(msg + e.message);
             }
         };
         script.onerror = () => {
-            alert('Failed to load Kakao SDK.');
+            const l = (document.documentElement.lang || 'ko').slice(0, 2);
+            alert(l === 'ko' ? '카카오 SDK를 불러오지 못했습니다.' : (l === 'ja' ? 'Kakao SDK を読み込めませんでした。' : 'Failed to load Kakao SDK.'));
         };
         document.head.appendChild(script);
         return;
@@ -760,7 +860,7 @@ function shareKakao() {
 
         const shareUrl = currentAnalysisId
             ? `${window.location.origin}${window.location.pathname}?id=${encodeURIComponent(currentAnalysisId)}`
-            : window.location.href;
+            : `${window.location.origin}${window.location.pathname}`;
 
         Kakao.Share.sendDefault({
             objectType: 'feed',
@@ -768,8 +868,8 @@ function shareKakao() {
                 title: ANALYSIS_CONFIG.messages.shareTitle,
                 description: ANALYSIS_CONFIG.messages.shareDesc,
                 imageUrl: 'https://golf.archerlab.dev/assets/images/kakao_golf.png',
-                imageWidth: 1200,
-                imageHeight: 630,
+                imageWidth: 1024,
+                imageHeight: 716,
                 link: {
                     mobileWebUrl: shareUrl,
                     webUrl: shareUrl,
@@ -787,7 +887,9 @@ function shareKakao() {
         });
     } catch (err) {
         console.error('Kakao Share Error:', err);
-        alert('카카오톡 공유 실패: ' + JSON.stringify(err, Object.getOwnPropertyNames(err)));
+        const l = (document.documentElement.lang || 'ko').slice(0, 2);
+        const msg = l === 'ko' ? '카카오톡 공유 실패: ' : (l === 'ja' ? 'KakaoTalk 共有失敗: ' : 'KakaoTalk share failed: ');
+        alert(msg + JSON.stringify(err, Object.getOwnPropertyNames(err)));
     }
 }
 
@@ -826,7 +928,8 @@ function copyResult() {
         return;
     }
 
-    copyPlainText(latestAnalysisResult).then((copied) => {
+    const text = formatAnalysisPlainText(latestAnalysisResult) || (modalBody && modalBody.innerText ? modalBody.innerText.trim() : latestAnalysisResult);
+    copyPlainText(text).then((copied) => {
         alert(copied ? ANALYSIS_CONFIG.messages.copySuccess : ANALYSIS_CONFIG.messages.copyFail);
     });
 }
@@ -847,12 +950,16 @@ window.addEventListener('DOMContentLoaded', async () => {
         modalCloseBtn.style.display = 'block';
 
         try {
-            const res = await fetch(analysisApiUrl(API_URL, "get_result", { id: sharedId }), { method: "POST" });
+            const res = await fetchWithTimeout(analysisApiUrl(API_URL, "get_result", { id: sharedId }), { method: "POST" }, 30000);
             if (!res.ok) throw new Error(await responseApiError(res, "resultNotFound"));
             
             const data = await res.json();
             const content = data.result;
             latestAnalysisResult = content;
+
+            let sharedPayload = null;
+            try { sharedPayload = parseAnalysisPayload(content); } catch (_) {}
+            const isSharedRejected = !!(sharedPayload && typeof sharedPayload === 'object' && sharedPayload.rejected === true);
 
             // Render: try JSON first, fallback to markdown
             let formattedContent = renderJsonAnalysis(content);
@@ -860,10 +967,10 @@ window.addEventListener('DOMContentLoaded', async () => {
                 formattedContent = renderMarkdownFallback(content);
             }
 
-            setModalStep('step-complete'); // Success state (Green)
-            modalTitle.textContent = ANALYSIS_CONFIG.messages.resultTitleShared;
+            setModalStep(isSharedRejected ? 'step-error' : 'step-complete');
+            modalTitle.textContent = isSharedRejected ? ANALYSIS_CONFIG.messages.errorTitle : ANALYSIS_CONFIG.messages.resultTitleShared;
             modalBody.innerHTML = formattedContent;
-            modalFooter.style.display = 'flex';
+            modalFooter.style.display = isSharedRejected ? 'none' : 'flex';
             
         } catch (err) {
             console.error(err);

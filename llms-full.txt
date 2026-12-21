@@ -54,7 +54,7 @@ Last updated: 2026-10-02
 머리부터 발끝까지 전신과 클럽이 보이고 밝고 흔들림이 적은 영상이 좋습니다. 파일 크기는 100MB 이하여야 합니다.
 
 **올린 영상은 저장되나요?**
-분석을 위해 임시로 올라가고, 분석이 끝나면 삭제를 시도합니다. 완료되지 않은 업로드는 30분 뒤 정리 대상이 됩니다. 공유 결과는 영상 없이 텍스트만 30일 보관됩니다.
+분석을 위해 임시로 올라가고, 분석이 끝나면 삭제를 시도합니다. 업로드가 완료된 임시 영상은 분석 직후 삭제되며, 남는 경우에도 30분 뒤 정기 정리 대상이 됩니다. 공유 결과는 영상 없이 텍스트만 30일 보관됩니다.
 
 **점수가 실력이나 핸디캡을 나타내나요?**
 아닙니다. 촬영 조건의 영향을 받는 상대적인 참고값이며 실력 인증이 아닙니다.
@@ -116,7 +116,7 @@ No. Choose a video file in a supported browser and start the analysis.
 A bright, steady video that shows your whole body and the club. The file must be 100 MB or smaller.
 
 **Is my video stored?**
-It is uploaded temporarily for analysis, and the server tries to delete it after processing. Incomplete uploads become eligible for cleanup after 30 minutes. Shared results keep only text, for 30 days.
+It is uploaded temporarily for analysis, and the server tries to delete it after processing. Completed temporary uploads are deleted right after analysis, and any remaining completed uploads become eligible for cleanup after 30 minutes. Shared results keep only text, for 30 days.
 
 **Does the score show my skill or handicap?**
 No. It is a relative reference affected by filming conditions, not a certification.

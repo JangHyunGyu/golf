@@ -1,20 +1,12 @@
 const CACHE_PREFIX = 'golf-';
-const CACHE_NAME = 'golf-v1.0.6';
+const CACHE_NAME = 'golf-v1.0.7';
 const PRECACHE_URLS = [
     './',
-    './index.html',
-    './index-en.html',
-    './index-jp.html',
-    './analysis.html',
-    './analysis-en.html',
-    './analysis-jp.html',
-    './assets/css/style.css',
-    './assets/css/landing-page.css',
-    './assets/css/analysis.css',
-    './assets/js/app-update.js',
-    './assets/js/browser-check.js',
-    './assets/js/error-reporter.js',
-    './assets/js/landing-page.js',
+    './index-en',
+    './index-jp',
+    './analysis',
+    './analysis-en',
+    './analysis-jp',
     './favicon.svg'
 ];
 
@@ -59,7 +51,7 @@ self.addEventListener('fetch', (event) => {
         event.respondWith(
             fetch(request)
                 .then((response) => {
-                    if (response.ok) {
+                    if (response.ok && !response.redirected) {
                         const copy = response.clone();
                         event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.put(request, copy)));
                     }
@@ -67,7 +59,7 @@ self.addEventListener('fetch', (event) => {
                 })
                 .catch(async () => (
                     await caches.match(request)
-                    || await caches.match('./index.html')
+                    || await caches.match('./')
                     || Response.error()
                 ))
         );
@@ -80,7 +72,7 @@ self.addEventListener('fetch', (event) => {
         const cached = await caches.match(request);
         const network = fetch(request)
             .then((response) => {
-                if (response.ok) {
+                if (response.ok && !response.redirected) {
                     const copy = response.clone();
                     event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.put(request, copy)));
                 }

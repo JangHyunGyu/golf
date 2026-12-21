@@ -10,8 +10,8 @@ export default defineConfig({
       targets: [
         { src: 'assets/js/**/*', dest: 'assets/js' },
         { src: 'assets/css/**/*', dest: 'assets/css' },
-        { src: 'assets/images/**/*', dest: 'assets/images' },
-        { src: 'assets/vendor/**/*', dest: 'assets/vendor' },
+        { src: 'assets/images', dest: 'assets' },
+        { src: 'assets/vendor', dest: 'assets' },
         { src: 'service-worker.js', dest: '.' },
         { src: 'manifest*.json', dest: '.' },
         { src: 'version.json', dest: '.' },

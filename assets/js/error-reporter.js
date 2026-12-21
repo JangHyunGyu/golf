@@ -54,7 +54,7 @@
       if (navigator.sendBeacon && navigator.sendBeacon(ERROR_ENDPOINT, body)) return;
       fetch(ERROR_ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "text/plain;charset=UTF-8" },
         body: body,
         keepalive: true,
       }).catch(function () {});
