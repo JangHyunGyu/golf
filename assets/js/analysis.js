@@ -72,7 +72,7 @@ const ANALYSIS_LANGUAGE = (() => {
 
 const ANALYSIS_CLIENT_MESSAGES = ({
     ko: {
-        rejection: "업로드한 영상에서 골프 스윙을 확인할 수 없어 분석을 진행할 수 없습니다. 골프 스윙 영상으로 다시 시도해 주세요.",
+        rejection: "올린 영상에서 골프 스윙이 보이지 않아 분석할 수 없습니다. 골프 스윙 영상으로 다시 시도해 주세요.",
         initFailed: "영상 업로드 준비에 실패했습니다.",
         uploadPartFailed: "영상 {part}번째 조각 업로드에 실패했습니다.",
         uploadNetwork: "영상 {part}번째 조각을 업로드하는 중 네트워크 오류가 발생했습니다.",
@@ -82,10 +82,10 @@ const ANALYSIS_CLIENT_MESSAGES = ({
         processingFailed: "서버에서 영상을 처리하지 못했습니다.",
         processingTimeout: "영상 처리 대기 시간이 초과되었습니다.",
         analysisFailed: "영상 분석에 실패했습니다.",
-        emptyResponse: "서버에서 빈 분석 결과를 반환했습니다.",
+        emptyResponse: "분석 결과가 비어 있습니다.",
         invalidResponse: "서버 분석 결과 형식이 올바르지 않습니다.",
         resultNotFound: "공유된 분석 결과를 찾을 수 없습니다.",
-        videoOnly: "동영상 파일만 업로드할 수 있습니다. mp4, webm, mov 파일을 선택해 주세요.",
+        videoOnly: "영상 파일만 올릴 수 있습니다. mp4, webm, mov 파일을 선택해 주세요.",
         emptyFile: "빈 영상 파일은 업로드할 수 없습니다.",
     },
     en: {
