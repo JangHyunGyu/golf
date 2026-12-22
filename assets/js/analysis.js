@@ -593,13 +593,50 @@ async function uploadVideoInChunks(apiUrl, file, session, onProgress) {
     return completeRes.json();
 }
 
+async function fetchGolfAuthorized(url, options, timeoutMs, turnId) {
+    const credits = (typeof window !== 'undefined' && window.GolfCredits) ? window.GolfCredits : null;
+    if (!credits || typeof credits.credentials !== 'function') {
+        return fetchWithTimeout(url, options, timeoutMs);
+    }
+    const fp = typeof credits.deviceFingerprint === 'function' ? await credits.deviceFingerprint() : '';
+    const sendWith = (auth) => {
+        const headers = new Headers((options && options.headers) || {});
+        headers.set('Authorization', `Bearer ${auth.token}`);
+        if (turnId) headers.set('X-Credit-Turn-Id', turnId);
+        if (fp && !headers.has('X-Device-Fp')) headers.set('X-Device-Fp', fp);
+        return fetchWithTimeout(url, { ...options, headers }, timeoutMs);
+    };
+    const auth = await credits.credentials();
+    let res = await sendWith(auth);
+    if (res.status === 401) {
+        if (typeof credits.invalidateSession === 'function') credits.invalidateSession(auth.token);
+        const fresh = await credits.credentials();
+        res = await sendWith(fresh);
+    }
+    return res;
+}
+
+function makeGolfTurnId() {
+    if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+        return `golf_${crypto.randomUUID()}`;
+    }
+    return `golf_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 12)}`;
+}
+
 async function runAnalysis() { var __oc2, __oc3, __oc4;
     const file = videoInput.files[0];
     if (!file) return;
 
+    const golfCredits = (typeof window !== 'undefined' && window.GolfCredits) ? window.GolfCredits : null;
+    if (golfCredits && typeof golfCredits.beforeSend === 'function') {
+        const allowed = await golfCredits.beforeSend();
+        if (!allowed) return;
+    }
+
     isAnalyzing = true;
     latestAnalysisResult = "";
     currentAnalysisId = null;
+    const creditTurnId = makeGolfTurnId();
 
     // UI State Change
     analyzeBtn.disabled = true;
@@ -630,7 +667,7 @@ async function runAnalysis() { var __oc2, __oc3, __oc4;
             console.log("Step 1: Init");
             setModalStep('step-init');
             modalBody.innerHTML = `<p>${ANALYSIS_CONFIG.messages.stepInit}</p>`;
-            const initRes = await fetchWithTimeout(analysisApiUrl(API_URL, "init"), {
+            const initRes = await fetchGolfAuthorized(analysisApiUrl(API_URL, "init"), {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
@@ -640,6 +677,15 @@ async function runAnalysis() { var __oc2, __oc3, __oc4;
                 })
             }, 30000);
             
+            if (initRes.status === 402 && golfCredits) {
+                const errData = await initRes.clone().json().catch(() => ({}));
+                if (errData.wallet && typeof golfCredits.accept === 'function') golfCredits.accept(errData.wallet);
+                resultModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+                setModalStep(null);
+                if (typeof golfCredits.open === 'function') golfCredits.open({ insufficient: true });
+                return;
+            }
             if (!initRes.ok) {
                 throw new Error(await responseApiError(initRes, "initFailed"));
             }
@@ -734,7 +780,7 @@ async function runAnalysis() { var __oc2, __oc3, __oc4;
         // Generate Prompt using the function injected from HTML
         const prompt = ANALYSIS_CONFIG.generatePrompt(genre);
 
-        const analyzeRes = await fetchWithTimeout(analysisApiUrl(API_URL, "analyze"), {
+        const analyzeRes = await fetchGolfAuthorized(analysisApiUrl(API_URL, "analyze"), {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
@@ -744,10 +790,22 @@ async function runAnalysis() { var __oc2, __oc3, __oc4;
                 genre: genre,
                 userPrompt: prompt
             })
-        }, 180000);
+        }, 180000, creditTurnId);
 
+        if (analyzeRes.status === 402 && golfCredits) {
+            const errData = await analyzeRes.clone().json().catch(() => ({}));
+            if (errData.wallet && typeof golfCredits.accept === 'function') golfCredits.accept(errData.wallet);
+            resultModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+            setModalStep(null);
+            if (typeof golfCredits.open === 'function') golfCredits.open({ insufficient: true });
+            return;
+        }
         if (!analyzeRes.ok) {
             throw new Error(await responseApiError(analyzeRes, "analysisFailed"));
+        }
+        if (golfCredits && typeof golfCredits.refresh === 'function') {
+            void golfCredits.refresh();
         }
         
         const text = await analyzeRes.text();
@@ -813,6 +871,9 @@ async function runAnalysis() { var __oc2, __oc3, __oc4;
         lastUploadedServerFileName = null;
         isAnalyzing = false;
         modalCloseBtn.style.display = 'block';
+        if (golfCredits && typeof golfCredits.refresh === 'function') {
+            void golfCredits.refresh();
+        }
 
         // UI Restore
         analyzeBtn.disabled = false;

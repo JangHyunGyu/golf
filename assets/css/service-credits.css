@@ -1,0 +1,325 @@
+.golf-credit-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 0 11px;
+  border: 1px solid rgba(29, 78, 56, 0.28);
+  border-radius: 999px;
+  background: rgba(255, 253, 248, 0.94);
+  color: #1c3d2d;
+  font-family: var(--font-body, 'Manrope', 'Pretendard', sans-serif);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(17, 36, 27, 0.08);
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.golf-credit-button:hover {
+  border-color: #1f5c3e;
+  background: #edf5ef;
+  color: #112d1f;
+}
+
+.golf-credit-button:focus-visible {
+  outline: 2px solid #1f5c3e;
+  outline-offset: 2px;
+}
+
+.golf-credit-button.is-unavailable {
+  border-color: rgba(180, 50, 60, 0.45);
+  color: #8f232c;
+}
+
+.golf-credit-button__icon {
+  color: #216e47;
+  font-size: 0.85em;
+  line-height: 1;
+}
+
+.golf-credit-button--floating {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top, 0px));
+  right: max(16px, env(safe-area-inset-right, 0px));
+  z-index: 120;
+}
+
+.analysis-topbar__right .golf-credit-button {
+  min-height: 38px;
+}
+
+.golf-credit-dialog {
+  box-sizing: border-box;
+  margin: auto;
+  inset: 0;
+  width: min(460px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 24px);
+  padding: 20px;
+  border: 1px solid rgba(29, 78, 56, 0.26);
+  border-radius: 18px;
+  background: #fbf9f3;
+  color: #1d2a22;
+  box-shadow: 0 24px 64px rgba(15, 29, 21, 0.28);
+  overflow: auto;
+  font-family: var(--font-body, 'Manrope', 'Pretendard', sans-serif);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.golf-credit-dialog::backdrop {
+  background: rgba(14, 24, 19, 0.56);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.golf-credit-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(29, 78, 56, 0.14);
+}
+
+.golf-credit-heading h2 {
+  flex: 1;
+  margin: 0;
+  color: #163726;
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.3;
+  word-break: keep-all;
+}
+
+.golf-credit-close {
+  flex: 0 0 auto;
+  min-width: 40px;
+  min-height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid rgba(29, 78, 56, 0.22);
+  border-radius: 10px;
+  background: #ffffff;
+  color: #1e4230;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.golf-credit-close:hover {
+  border-color: #1f5c3e;
+  background: #edf5ef;
+}
+
+.golf-credit-summary {
+  padding: 16px 20px;
+  margin-bottom: 14px;
+  border: 1px solid rgba(29, 78, 56, 0.2);
+  border-radius: 14px;
+  background: linear-gradient(155deg, #e7f1ea, #f4f1e8);
+  text-align: center;
+}
+
+.golf-credit-caption {
+  display: block;
+  color: #4b6254;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.golf-credit-total {
+  margin: 4px 0;
+  color: #143d29;
+  font-size: 1.7rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.golf-credit-muted {
+  margin: 4px 0 0;
+  color: #55635b;
+  font-size: 0.8rem;
+  word-break: keep-all;
+}
+
+.golf-credit-copy {
+  margin: 8px 0;
+  color: #26362c;
+  font-size: 0.88rem;
+  word-break: keep-all;
+}
+
+.golf-credit-warning {
+  margin: 12px 0;
+  padding: 10px 12px;
+  border: 1px solid rgba(180, 50, 60, 0.35);
+  border-radius: 10px;
+  background: #fdf0f1;
+  color: #8f202a;
+  font-weight: 600;
+  font-size: 0.86rem;
+  word-break: keep-all;
+}
+
+.golf-credit-rules {
+  padding: 2px 4px 8px;
+}
+
+.golf-credit-card {
+  margin: 12px 0;
+  padding: 12px;
+  border: 1px solid rgba(29, 78, 56, 0.14);
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.golf-credit-login-copy {
+  margin: 0 0 8px;
+  color: #1d4a33;
+  font-size: 0.84rem;
+  font-weight: 600;
+  word-break: keep-all;
+}
+
+.golf-credit-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 10px 16px;
+  border: 1px solid rgba(29, 78, 56, 0.24);
+  border-radius: 10px;
+  background: #ffffff;
+  color: #1b3d2b;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  text-align: center;
+}
+
+.golf-credit-action:hover {
+  border-color: #1f5c3e;
+  background: #edf5ef;
+}
+
+.golf-credit-action--primary {
+  border-color: #1f5c3e;
+  background: #1f5c3e;
+  color: #fdfcf7;
+}
+
+.golf-credit-action--primary:hover {
+  background: #174930;
+}
+
+.golf-credit-action:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.golf-credit-card .golf-credit-action:first-child {
+  margin-top: 0;
+}
+
+.golf-credit-btn-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.golf-credit-btn-row .golf-credit-action {
+  margin-top: 0;
+}
+
+.golf-attendance-dialog > h2,
+.golf-attendance-notice > h2 {
+  margin: 0 0 8px;
+  text-align: center;
+  color: #163726;
+  font-size: 1.15rem;
+}
+
+.golf-attendance-dialog > p,
+.golf-attendance-notice > p {
+  text-align: center;
+}
+
+.golf-credit-dialog :focus-visible {
+  outline: 2px solid #1f5c3e;
+  outline-offset: 2px;
+}
+
+.golf-credit-toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(24px, env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 2147483100;
+  max-width: calc(100vw - 32px);
+  padding: 12px 20px;
+  border: 1px solid #1f5c3e;
+  border-radius: 10px;
+  background: #163726;
+  color: #fdfcf7;
+  font-size: 0.88rem;
+  font-weight: 700;
+  box-shadow: 0 12px 32px rgba(15, 29, 21, 0.35);
+  cursor: pointer;
+  text-align: center;
+}
+
+@media (max-width: 560px) {
+  .golf-credit-button__label {
+    display: none;
+  }
+  .site-header__inner {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+  .site-header__right {
+    margin-left: auto;
+    gap: 5px;
+  }
+  .golf-credit-button,
+  .analysis-topbar__right .golf-credit-button {
+    min-height: 34px;
+    padding: 0 9px;
+    font-size: 0.72rem;
+    gap: 4px;
+  }
+  .golf-credit-dialog {
+    padding: 16px;
+  }
+  .golf-credit-total {
+    font-size: 1.45rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .analysis-topbar {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+  .analysis-topbar__right {
+    margin-left: auto;
+    gap: 4px;
+  }
+  .golf-credit-button,
+  .analysis-topbar__right .golf-credit-button {
+    min-height: 32px;
+    padding: 0 8px;
+    font-size: 0.7rem;
+  }
+}
