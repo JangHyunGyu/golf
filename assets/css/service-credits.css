@@ -2,44 +2,68 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: 6px;
   min-height: 36px;
-  padding: 0 11px;
-  border: 1px solid rgba(29, 78, 56, 0.28);
+  padding: 0 12px 0 9px;
+  border: 1px solid var(--color-border-strong, #c2b69b);
   border-radius: 999px;
-  background: rgba(255, 253, 248, 0.94);
-  color: #1c3d2d;
-  font-family: var(--font-body, 'Manrope', 'Pretendard', sans-serif);
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--color-pine, #0e2b1e);
+  font-family: var(--font-heading, 'Manrope', 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif);
   font-size: 0.78rem;
   font-weight: 700;
   line-height: 1;
   white-space: nowrap;
   cursor: pointer;
   flex-shrink: 0;
-  box-shadow: 0 2px 8px rgba(17, 36, 27, 0.08);
-  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  box-shadow: 0 6px 18px rgba(14, 43, 30, 0.08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
 }
 
 .golf-credit-button:hover {
-  border-color: #1f5c3e;
-  background: #edf5ef;
-  color: #112d1f;
+  border-color: var(--color-pine, #0e2b1e);
+  background: var(--color-surface-soft, #faf8f3);
+  color: var(--color-pine, #0e2b1e);
+  box-shadow: 0 8px 22px rgba(14, 43, 30, 0.12);
 }
 
 .golf-credit-button:focus-visible {
-  outline: 2px solid #1f5c3e;
+  outline: 2px solid var(--color-pine, #0e2b1e);
   outline-offset: 2px;
 }
 
 .golf-credit-button.is-unavailable {
-  border-color: rgba(180, 50, 60, 0.45);
+  border-color: rgba(180, 60, 60, 0.45);
   color: #8f232c;
 }
 
+.golf-credit-button.is-unavailable .golf-credit-button__icon {
+  color: #b43c3c;
+}
+
 .golf-credit-button__icon {
-  color: #216e47;
-  font-size: 0.85em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-brass, #b89342);
   line-height: 1;
+  flex-shrink: 0;
+}
+
+.golf-credit-button__label {
+  color: var(--color-muted, #47574e);
+  font-weight: 600;
+}
+
+.golf-credit-button__value {
+  color: var(--color-pine, #0e2b1e);
+  font-variant-numeric: tabular-nums;
+}
+
+.golf-credit-button.is-unavailable .golf-credit-button__value {
+  color: #8f232c;
 }
 
 .golf-credit-button--floating {
@@ -53,6 +77,7 @@
   min-height: 38px;
 }
 
+/* ===== Dialog Shell ===== */
 .golf-credit-dialog {
   box-sizing: border-box;
   margin: auto;
@@ -60,172 +85,349 @@
   width: min(460px, calc(100vw - 24px));
   max-width: calc(100vw - 24px);
   max-height: calc(100dvh - 24px);
-  padding: 20px;
-  border: 1px solid rgba(29, 78, 56, 0.26);
-  border-radius: 18px;
-  background: #fbf9f3;
-  color: #1d2a22;
-  box-shadow: 0 24px 64px rgba(15, 29, 21, 0.28);
-  overflow: auto;
-  font-family: var(--font-body, 'Manrope', 'Pretendard', sans-serif);
+  padding: 0;
+  border: 1px solid var(--color-border, #e2dcce);
+  border-radius: var(--radius-lg, 22px);
+  background: var(--color-surface, #ffffff);
+  color: var(--color-text, #0e2b1e);
+  box-shadow: 0 28px 72px rgba(14, 43, 30, 0.24);
+  overflow: hidden;
+  font-family: var(--font-family, 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif);
   font-size: 14px;
   line-height: 1.6;
 }
 
-.golf-credit-dialog::backdrop {
-  background: rgba(14, 24, 19, 0.56);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+.golf-credit-dialog[open] {
+  display: flex;
+  flex-direction: column;
 }
 
+.golf-credit-dialog::backdrop {
+  background: rgba(14, 43, 30, 0.48);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.golf-credit-dialog :focus-visible {
+  outline: 2px solid var(--color-pine, #0e2b1e);
+  outline-offset: 2px;
+}
+
+.golf-credit-svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+/* ===== Balance Dialog Header (Matches native .modal-header) ===== */
 .golf-credit-heading {
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 12px;
-  margin-bottom: 14px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid rgba(29, 78, 56, 0.14);
+  padding: 16px 18px 15px 22px;
+  border-bottom: 1px solid var(--color-border, #e2dcce);
+  background: var(--color-surface-soft, #faf8f3);
+}
+
+.golf-credit-heading__title-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  color: var(--color-brass, #b89342);
 }
 
 .golf-credit-heading h2 {
   flex: 1;
   margin: 0;
-  color: #163726;
-  font-size: 1.15rem;
-  font-weight: 800;
+  color: var(--color-pine, #0e2b1e);
+  font-family: var(--font-heading, 'Manrope', 'Pretendard', sans-serif);
+  font-size: 1.12rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
   line-height: 1.3;
   word-break: keep-all;
 }
 
 .golf-credit-close {
   flex: 0 0 auto;
-  min-width: 40px;
-  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
   margin: 0;
   padding: 0;
-  border: 1px solid rgba(29, 78, 56, 0.22);
-  border-radius: 10px;
-  background: #ffffff;
-  color: #1e4230;
-  font-size: 1.25rem;
-  line-height: 1;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm, 10px);
+  background: transparent;
+  color: var(--color-muted, #47574e);
   cursor: pointer;
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
 }
 
 .golf-credit-close:hover {
-  border-color: #1f5c3e;
-  background: #edf5ef;
+  border-color: var(--color-border, #e2dcce);
+  background: rgba(14, 43, 30, 0.06);
+  color: var(--color-pine, #0e2b1e);
 }
 
+.golf-credit-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 18px 22px 22px;
+}
+
+/* ===== Deep Pine Clubhouse Pass Card ===== */
 .golf-credit-summary {
-  padding: 16px 20px;
+  position: relative;
+  padding: 20px 22px 18px;
   margin-bottom: 14px;
-  border: 1px solid rgba(29, 78, 56, 0.2);
-  border-radius: 14px;
-  background: linear-gradient(155deg, #e7f1ea, #f4f1e8);
-  text-align: center;
+  border: 1px solid rgba(184, 147, 66, 0.4);
+  border-radius: var(--radius-md, 16px);
+  background-color: var(--color-pine, #0e2b1e);
+  background-image:
+    linear-gradient(100deg, rgba(14, 43, 30, 0.96) 0%, rgba(14, 43, 30, 0.88) 58%, rgba(14, 43, 30, 0.36) 100%),
+    url('../images/golf-credit-pass.webp');
+  background-size: cover;
+  background-position: right center;
+  background-repeat: no-repeat;
+  text-align: left;
+  box-shadow: 0 14px 32px rgba(14, 43, 30, 0.18);
+}
+
+.golf-credit-pass-rule {
+  width: 28px;
+  height: 2px;
+  margin-bottom: 10px;
+  border-radius: 999px;
+  background: var(--color-brass, #b89342);
 }
 
 .golf-credit-caption {
   display: block;
-  color: #4b6254;
-  font-size: 0.78rem;
-  font-weight: 600;
+  color: rgba(244, 241, 232, 0.78);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .golf-credit-total {
-  margin: 4px 0;
-  color: #143d29;
-  font-size: 1.7rem;
-  font-weight: 800;
-  line-height: 1.2;
+  margin: 5px 0 4px;
+  color: #f4f1e8;
+  font-family: var(--font-heading, 'Manrope', 'Pretendard', sans-serif);
+  font-size: 1.85rem;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+  font-variant-numeric: tabular-nums;
 }
 
+.golf-credit-sub {
+  margin: 2px 0 0;
+  color: rgba(244, 241, 232, 0.78);
+  font-size: 0.78rem;
+  word-break: keep-all;
+}
+
+.golf-credit-chip {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 10px;
+  padding: 4px 11px;
+  border: 1px solid rgba(184, 147, 66, 0.48);
+  border-radius: 999px;
+  background: rgba(14, 43, 30, 0.62);
+  color: #f2e1b8;
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.3;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* ===== Rules & Warning (Matches native .guide-sub-text) ===== */
 .golf-credit-muted {
   margin: 4px 0 0;
-  color: #55635b;
+  color: var(--color-subtle, #56655c);
   font-size: 0.8rem;
+  line-height: 1.5;
   word-break: keep-all;
 }
 
 .golf-credit-copy {
-  margin: 8px 0;
-  color: #26362c;
-  font-size: 0.88rem;
-  word-break: keep-all;
-}
-
-.golf-credit-warning {
-  margin: 12px 0;
-  padding: 10px 12px;
-  border: 1px solid rgba(180, 50, 60, 0.35);
-  border-radius: 10px;
-  background: #fdf0f1;
-  color: #8f202a;
-  font-weight: 600;
+  margin: 0;
+  color: var(--color-text, #0e2b1e);
   font-size: 0.86rem;
+  line-height: 1.58;
   word-break: keep-all;
 }
 
 .golf-credit-rules {
-  padding: 2px 4px 8px;
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border, #e2dcce);
+  border-left: 3px solid var(--color-brass, #b89342);
+  border-radius: var(--radius-sm, 10px);
+  background: var(--color-surface-soft, #faf8f3);
 }
 
-.golf-credit-card {
-  margin: 12px 0;
-  padding: 12px;
-  border: 1px solid rgba(29, 78, 56, 0.14);
-  border-radius: 12px;
-  background: #ffffff;
+.golf-credit-rules .golf-credit-muted {
+  margin-top: 5px;
 }
 
-.golf-credit-login-copy {
-  margin: 0 0 8px;
-  color: #1d4a33;
-  font-size: 0.84rem;
+.golf-credit-warning {
+  margin: 0 0 12px;
+  padding: 11px 14px;
+  border: 1px solid rgba(180, 60, 60, 0.34);
+  border-radius: var(--radius-sm, 10px);
+  background: #fdf2f1;
+  color: #8f202a;
   font-weight: 600;
+  font-size: 0.85rem;
+  line-height: 1.5;
   word-break: keep-all;
 }
 
-.golf-credit-action {
+/* ===== Feature Cards ===== */
+.golf-credit-card {
+  margin: 12px 0;
+  padding: 14px;
+  border: 1px solid var(--color-border, #e2dcce);
+  border-radius: 14px;
+  background: var(--color-surface-soft, #faf8f3);
+}
+
+.golf-credit-card--accent {
+  border-color: var(--color-border-strong, #c2b69b);
+  background: linear-gradient(155deg, rgba(184, 147, 66, 0.09) 0%, #faf8f3 65%);
+}
+
+.golf-credit-card__head {
   display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.golf-credit-card__head .golf-credit-muted {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  color: var(--color-muted, #47574e);
+}
+
+.golf-credit-pill {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border: 1px solid rgba(184, 147, 66, 0.42);
+  border-radius: 999px;
+  background: rgba(184, 147, 66, 0.14);
+  color: var(--color-accent, #7a5c1f);
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.golf-credit-pill--done {
+  border-color: var(--color-border, #e2dcce);
+  background: var(--color-surface, #ffffff);
+  color: var(--color-muted, #47574e);
+}
+
+.golf-credit-login-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-bottom: 10px;
+}
+
+.golf-credit-login-copy {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  color: var(--color-text, #0e2b1e);
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+/* ===== Actions ===== */
+.golf-credit-action {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 7px;
   box-sizing: border-box;
   width: 100%;
   min-height: 44px;
   margin-top: 8px;
   padding: 10px 16px;
-  border: 1px solid rgba(29, 78, 56, 0.24);
-  border-radius: 10px;
-  background: #ffffff;
-  color: #1b3d2b;
+  border: 1px solid var(--color-border-strong, #c2b69b);
+  border-radius: 12px;
+  background: var(--color-surface, #ffffff);
+  color: var(--color-pine, #0e2b1e);
   font-family: inherit;
   font-size: 0.9rem;
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
   text-align: center;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 140ms ease;
 }
 
-.golf-credit-action:hover {
-  border-color: #1f5c3e;
-  background: #edf5ef;
+.golf-credit-action:hover:not(:disabled) {
+  border-color: var(--color-pine, #0e2b1e);
+  background: #f0ebe0;
 }
 
 .golf-credit-action--primary {
-  border-color: #1f5c3e;
-  background: #1f5c3e;
-  color: #fdfcf7;
+  border-color: var(--color-pine, #0e2b1e);
+  background: var(--color-pine, #0e2b1e);
+  color: #f4f1e8;
+  box-shadow: 0 8px 18px rgba(14, 43, 30, 0.14);
 }
 
-.golf-credit-action--primary:hover {
-  background: #174930;
+.golf-credit-action--primary:hover:not(:disabled) {
+  border-color: var(--color-pine-hover, #184430);
+  background: var(--color-pine-hover, #184430);
+  color: #f4f1e8;
+  transform: translateY(-1px);
+}
+
+.golf-credit-action--claimed {
+  border-color: var(--color-border-strong, #c2b69b);
+  background: var(--color-surface, #ffffff);
+  color: var(--color-muted, #47574e);
+}
+
+.golf-credit-action--footer {
+  margin-top: 12px;
+  border-color: var(--color-border, #e2dcce);
+  background: var(--color-surface, #ffffff);
+  color: var(--color-pine, #0e2b1e);
+}
+
+.golf-credit-action--footer:hover:not(:disabled) {
+  border-color: var(--color-pine, #0e2b1e);
+  background: var(--color-surface-soft, #faf8f3);
 }
 
 .golf-credit-action:disabled {
   opacity: 0.55;
   cursor: not-allowed;
+  transform: none;
 }
 
 .golf-credit-card .golf-credit-action:first-child {
@@ -235,49 +437,153 @@
 .golf-credit-btn-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-top: 12px;
+  gap: 10px;
+  margin-top: 18px;
 }
 
 .golf-credit-btn-row .golf-credit-action {
   margin-top: 0;
 }
 
-.golf-attendance-dialog > h2,
-.golf-attendance-notice > h2 {
+/* ===== Attendance Popup & Notice ===== */
+.golf-attendance-dialog,
+.golf-attendance-notice {
+  width: min(404px, calc(100vw - 24px));
+}
+
+.golf-attendance-hero {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  background: #dfe5db;
+  overflow: hidden;
+  border-bottom: 1px solid var(--color-border, #e2dcce);
+}
+
+.golf-attendance-hero__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.golf-attendance-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(14, 43, 30, 0.04) 0%, rgba(14, 43, 30, 0.14) 60%, rgba(14, 43, 30, 0.34) 100%);
+  pointer-events: none;
+}
+
+.golf-attendance-hero__badge {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border: 1px solid rgba(184, 147, 66, 0.56);
+  border-radius: 999px;
+  background: rgba(14, 43, 30, 0.92);
+  color: #f4f1e8;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(14, 43, 30, 0.25);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-variant-numeric: tabular-nums;
+}
+
+.golf-attendance-hero__badge .golf-credit-svg {
+  color: var(--color-brass, #b89342);
+}
+
+.golf-attendance-body {
+  padding: 18px 22px 22px;
+  text-align: center;
+}
+
+.golf-notice-emblem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin: 2px auto 12px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border-strong, #c2b69b);
+  background: var(--color-surface-soft, #faf8f3);
+  color: var(--color-brass, #b89342);
+}
+
+.golf-credit-rule {
+  width: 36px;
+  height: 2px;
+  margin: 0 auto 12px;
+  border-radius: 999px;
+  background: var(--color-brass, #b89342);
+}
+
+.golf-attendance-body h2 {
   margin: 0 0 8px;
-  text-align: center;
-  color: #163726;
-  font-size: 1.15rem;
+  color: var(--color-pine, #0e2b1e);
+  font-family: var(--font-heading, 'Manrope', 'Pretendard', sans-serif);
+  font-size: 1.2rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
 }
 
-.golf-attendance-dialog > p,
-.golf-attendance-notice > p {
-  text-align: center;
+.golf-attendance-body .golf-credit-copy {
+  font-size: 0.94rem;
+  color: var(--color-text, #0e2b1e);
 }
 
-.golf-credit-dialog :focus-visible {
-  outline: 2px solid #1f5c3e;
-  outline-offset: 2px;
+.golf-attendance-body .golf-credit-muted {
+  margin-top: 6px;
 }
 
+.golf-attendance-notice .golf-credit-action {
+  margin-top: 18px;
+}
+
+/* ===== Toast ===== */
 .golf-credit-toast {
   position: fixed;
   left: 50%;
   bottom: max(24px, env(safe-area-inset-bottom, 0px));
   transform: translateX(-50%);
   z-index: 2147483100;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   max-width: calc(100vw - 32px);
-  padding: 12px 20px;
-  border: 1px solid #1f5c3e;
-  border-radius: 10px;
-  background: #163726;
-  color: #fdfcf7;
-  font-size: 0.88rem;
+  padding: 11px 18px;
+  border: 1px solid rgba(184, 147, 66, 0.52);
+  border-radius: 999px;
+  background: var(--color-pine, #0e2b1e);
+  color: #f4f1e8;
+  font-family: var(--font-family, 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif);
+  font-size: 0.86rem;
   font-weight: 700;
-  box-shadow: 0 12px 32px rgba(15, 29, 21, 0.35);
+  line-height: 1.35;
+  box-shadow: 0 12px 32px rgba(14, 43, 30, 0.34);
   cursor: pointer;
   text-align: center;
+}
+
+.golf-credit-toast .golf-credit-svg {
+  color: var(--color-brass, #b89342);
+}
+
+.golf-credit-toast[hidden] {
+  display: none;
 }
 
 @media (max-width: 560px) {
@@ -299,11 +605,20 @@
     font-size: 0.72rem;
     gap: 4px;
   }
-  .golf-credit-dialog {
+  .golf-credit-heading {
+    padding: 14px 14px 13px 16px;
+  }
+  .golf-credit-body {
     padding: 16px;
   }
+  .golf-credit-summary {
+    padding: 16px 18px;
+  }
   .golf-credit-total {
-    font-size: 1.45rem;
+    font-size: 1.56rem;
+  }
+  .golf-attendance-body {
+    padding: 16px 18px 18px;
   }
 }
 
@@ -321,5 +636,13 @@
     min-height: 32px;
     padding: 0 8px;
     font-size: 0.7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .golf-credit-button,
+  .golf-credit-close,
+  .golf-credit-action {
+    transition: none;
   }
 }

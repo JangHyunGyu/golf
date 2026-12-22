@@ -5,6 +5,7 @@
   var BASE = 'https://avatar.archerlab.dev';
   var ACCOUNT_API = 'https://account.archerlab.dev';
   var PRICE = 50;
+  var SVG_NS = 'http://www.w3.org/2000/svg';
 
   var COPY = {
     ko: {
@@ -153,6 +154,42 @@
     if (cls) el.className = cls;
     if (text !== undefined && text !== null) el.textContent = String(text);
     return el;
+  }
+  function makeSvg(tag, attrs) {
+    var el = document.createElementNS(SVG_NS, tag);
+    var keys = Object.keys(attrs || {});
+    for (var i = 0; i < keys.length; i++) {
+      el.setAttribute(keys[i], String(attrs[keys[i]]));
+    }
+    return el;
+  }
+  function svgIcon(kind, size) {
+    var px = size || 16;
+    var svg = makeSvg('svg', {
+      viewBox: '0 0 24 24',
+      width: px,
+      height: px,
+      fill: 'none',
+      stroke: 'currentColor',
+      'stroke-width': kind === 'close' ? '1.8' : '1.6',
+      'stroke-linecap': 'round',
+      'stroke-linejoin': 'round',
+      'aria-hidden': 'true',
+      class: 'golf-credit-svg'
+    });
+    if (kind === 'marker') {
+      svg.appendChild(makeSvg('circle', { cx: 12, cy: 12, r: 9.2 }));
+      svg.appendChild(makeSvg('circle', { cx: 12, cy: 12, r: 6.4, opacity: '0.5', 'stroke-width': '1.1' }));
+      svg.appendChild(makeSvg('path', { d: 'M10.5 16.5V7.8l5 2.4-5 2.3', 'stroke-width': '1.6' }));
+    } else if (kind === 'close') {
+      svg.appendChild(makeSvg('path', { d: 'M6 6l12 12M18 6L6 18' }));
+    } else if (kind === 'check') {
+      svg.appendChild(makeSvg('circle', { cx: 12, cy: 12, r: 9 }));
+      svg.appendChild(makeSvg('path', { d: 'M8.2 12.4l2.5 2.5 5.1-5.4' }));
+    } else if (kind === 'arrow') {
+      svg.appendChild(makeSvg('path', { d: 'M7 17L17 7M9 7h8v8' }));
+    }
+    return svg;
   }
   function timeoutSignal(ms) {
     if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function') {
@@ -367,10 +404,12 @@
       el.addEventListener('click', function () { clearTimeout(el._timer); el.hidden = true; });
       document.body.appendChild(el);
     }
-    el.textContent = message;
+    while (el.firstChild) el.removeChild(el.firstChild);
+    el.appendChild(svgIcon('marker', 16));
+    el.appendChild(makeNode('span', '', message));
     el.hidden = false;
     clearTimeout(el._timer);
-    el._timer = setTimeout(function () { el.hidden = true; }, 2400);
+    el._timer = setTimeout(function () { el.hidden = true; }, 2600);
   }
 
   function showModalEl(el) {
@@ -407,6 +446,12 @@
     if (document.querySelector('.golf-attendance-notice')) return;
     var trigger = document.activeElement;
     var sheet = makeNode('dialog', 'golf-credit-dialog golf-attendance-notice');
+    var body = makeNode('div', 'golf-attendance-body');
+    var emblem = makeNode('div', 'golf-notice-emblem');
+    emblem.setAttribute('aria-hidden', 'true');
+    emblem.appendChild(svgIcon('marker', 22));
+    var rule = makeNode('div', 'golf-credit-rule');
+    rule.setAttribute('aria-hidden', 'true');
     var title = makeNode('h2', '', t('attendance'));
     title.id = 'golf-attendance-notice-title';
     sheet.setAttribute('aria-labelledby', title.id);
@@ -418,10 +463,14 @@
       if (trigger && trigger.isConnected && trigger !== document.body && typeof trigger.focus === 'function') trigger.focus();
     };
     btn.addEventListener('click', finish);
+    sheet.addEventListener('click', function (e) { if (e.target === sheet) finish(); });
     sheet.addEventListener('cancel', function (e) { e.preventDefault(); finish(); });
-    sheet.appendChild(title);
-    sheet.appendChild(makeNode('p', 'golf-credit-copy', t(key)));
-    sheet.appendChild(btn);
+    body.appendChild(emblem);
+    body.appendChild(rule);
+    body.appendChild(title);
+    body.appendChild(makeNode('p', 'golf-credit-copy', t(key)));
+    body.appendChild(btn);
+    sheet.appendChild(body);
     document.body.appendChild(sheet);
     showModalEl(sheet);
   }
@@ -432,11 +481,30 @@
     var trigger = document.activeElement;
     var sheet = makeNode('dialog', 'golf-credit-dialog golf-attendance-dialog');
     attendanceDialog = sheet;
+    var amountVal = wallet.attendanceAmount != null ? wallet.attendanceAmount : (wallet.kind === 'guest' ? 100 : 200);
+    var amount = money(amountVal);
+
+    var hero = makeNode('div', 'golf-attendance-hero');
+    var heroImg = document.createElement('img');
+    heroImg.className = 'golf-attendance-hero__img';
+    heroImg.src = 'assets/images/golf-credit-attendance.webp';
+    heroImg.alt = '';
+    heroImg.setAttribute('aria-hidden', 'true');
+    heroImg.width = 960;
+    heroImg.height = 420;
+    heroImg.decoding = 'async';
+    var badge = makeNode('div', 'golf-attendance-hero__badge');
+    badge.appendChild(svgIcon('marker', 15));
+    badge.appendChild(makeNode('span', '', '+' + amount));
+    hero.appendChild(heroImg);
+    hero.appendChild(badge);
+
+    var body = makeNode('div', 'golf-attendance-body');
+    var rule = makeNode('div', 'golf-credit-rule');
+    rule.setAttribute('aria-hidden', 'true');
     var title = makeNode('h2', '', t('attendance'));
     title.id = 'golf-attendance-title';
     sheet.setAttribute('aria-labelledby', title.id);
-    var amountVal = wallet.attendanceAmount != null ? wallet.attendanceAmount : (wallet.kind === 'guest' ? 100 : 200);
-    var amount = money(amountVal);
     var confirmBtn = makeNode('button', 'golf-credit-action golf-credit-action--primary', t('confirm'));
     confirmBtn.type = 'button';
     var cancelBtn = makeNode('button', 'golf-credit-action', t('close'));
@@ -448,6 +516,7 @@
       if (trigger && trigger.isConnected && trigger !== document.body && typeof trigger.focus === 'function') trigger.focus();
     };
     cancelBtn.addEventListener('click', finish);
+    sheet.addEventListener('click', function (e) { if (e.target === sheet) finish(); });
     sheet.addEventListener('cancel', function (e) { e.preventDefault(); finish(); });
     confirmBtn.addEventListener('click', function () {
       if (epochAtOpen !== epoch) { finish(); return; }
@@ -455,9 +524,9 @@
       confirmBtn.disabled = true;
       authorized('/api/credits/attendance', { method: 'POST', signal: timeoutSignal(10000) }).then(function (res) {
         if (!res.ok) {
-          return res.json().catch(function () { return {}; }).then(function (body) {
+          return res.json().catch(function () { return {}; }).then(function (resBody) {
             var error = new Error('ATTENDANCE_UNAVAILABLE');
-            error.code = body.error;
+            error.code = resBody.error;
             error.status = res.status;
             throw error;
           });
@@ -475,13 +544,18 @@
         if (version === epoch) attendanceNotice(attendanceFailure(error));
       });
     });
-    sheet.appendChild(title);
-    sheet.appendChild(makeNode('p', 'golf-credit-copy', t('attendanceConfirm', { amount: amount })));
-    sheet.appendChild(makeNode('p', 'golf-credit-muted', t('attendanceInfo', { amount: amount })));
+
+    body.appendChild(rule);
+    body.appendChild(title);
+    body.appendChild(makeNode('p', 'golf-credit-copy', t('attendanceConfirm', { amount: amount })));
+    body.appendChild(makeNode('p', 'golf-credit-muted', t('attendanceInfo', { amount: amount })));
     var btnRow = makeNode('div', 'golf-credit-btn-row');
     btnRow.appendChild(confirmBtn);
     btnRow.appendChild(cancelBtn);
-    sheet.appendChild(btnRow);
+    body.appendChild(btnRow);
+
+    sheet.appendChild(hero);
+    sheet.appendChild(body);
     document.body.appendChild(sheet);
     showModalEl(sheet);
   }
@@ -519,77 +593,103 @@
     while (dialog.firstChild) dialog.removeChild(dialog.firstChild);
 
     var heading = makeNode('div', 'golf-credit-heading');
+    var titleWrap = makeNode('div', 'golf-credit-heading__title-wrap');
+    titleWrap.appendChild(svgIcon('marker', 18));
     var title = makeNode('h2', '', insufficient ? t('insufficient') : t('title'));
     title.id = 'golf-credit-title';
-    var dismiss = makeNode('button', 'golf-credit-close', '\u00d7');
+    titleWrap.appendChild(title);
+    var dismiss = makeNode('button', 'golf-credit-close');
     dismiss.type = 'button';
     dismiss.setAttribute('aria-label', t('close'));
+    dismiss.appendChild(svgIcon('close', 16));
     dismiss.addEventListener('click', close);
-    heading.appendChild(title);
+    heading.appendChild(titleWrap);
     heading.appendChild(dismiss);
     dialog.appendChild(heading);
+
+    var body = makeNode('div', 'golf-credit-body');
+    dialog.appendChild(body);
 
     if (!wallet || unavailable) {
       var msg = makeNode('p', 'golf-credit-warning', t(unavailable ? 'unavailable' : 'loading'));
       if (unavailable) msg.setAttribute('role', 'alert');
-      dialog.appendChild(msg);
+      body.appendChild(msg);
       var retry = makeNode('button', 'golf-credit-action golf-credit-action--primary', t('retry'));
       retry.type = 'button';
       retry.addEventListener('click', function () { void refresh(); });
-      dialog.appendChild(retry);
+      body.appendChild(retry);
       return;
     }
 
     var summary = makeNode('div', 'golf-credit-summary');
+    var passRule = makeNode('div', 'golf-credit-pass-rule');
+    passRule.setAttribute('aria-hidden', 'true');
+    summary.appendChild(passRule);
     summary.appendChild(makeNode('span', 'golf-credit-caption', t('balance')));
     summary.appendChild(makeNode('p', 'golf-credit-total', money(wallet.balance)));
     if (Number(wallet.subscriptionBalance) > 0) {
-      summary.appendChild(makeNode('p', 'golf-credit-muted', t('subLabel', { sub: num(wallet.subscriptionBalance), perm: num(wallet.permanentBalance) })));
+      summary.appendChild(makeNode('p', 'golf-credit-sub', t('subLabel', { sub: num(wallet.subscriptionBalance), perm: num(wallet.permanentBalance) })));
     }
-    summary.appendChild(makeNode('p', 'golf-credit-muted', t('available', { n: num(Math.max(0, Math.floor(wallet.balance / PRICE))) })));
-    dialog.appendChild(summary);
+    summary.appendChild(makeNode('span', 'golf-credit-chip', t('available', { n: num(Math.max(0, Math.floor(wallet.balance / PRICE))) })));
+    body.appendChild(summary);
 
     if (insufficient) {
       var warn = makeNode('p', 'golf-credit-warning', t('need'));
       warn.setAttribute('role', 'alert');
-      dialog.appendChild(warn);
+      body.appendChild(warn);
     }
 
     var rules = makeNode('div', 'golf-credit-rules');
     rules.appendChild(makeNode('p', 'golf-credit-copy', t('cost')));
     rules.appendChild(makeNode('p', 'golf-credit-muted', t('shared')));
-    dialog.appendChild(rules);
+    body.appendChild(rules);
 
     var amountVal = wallet.attendanceAmount != null ? wallet.attendanceAmount : (wallet.kind === 'guest' ? 100 : 200);
     var attCard = makeNode('div', 'golf-credit-card');
-    var attBtn = makeNode('button', 'golf-credit-action golf-credit-action--primary', wallet.attendanceClaimed ? t('attended') : t('attendance'));
+    var attHead = makeNode('div', 'golf-credit-card__head');
+    attHead.appendChild(makeNode('p', 'golf-credit-muted', t('attendanceInfo', { amount: money(amountVal) })));
+    var attPill = makeNode('span', wallet.attendanceClaimed ? 'golf-credit-pill golf-credit-pill--done' : 'golf-credit-pill');
+    if (wallet.attendanceClaimed) {
+      attPill.appendChild(svgIcon('check', 13));
+    } else {
+      attPill.textContent = '+' + num(amountVal);
+    }
+    attHead.appendChild(attPill);
+    var attBtn = makeNode('button', wallet.attendanceClaimed ? 'golf-credit-action golf-credit-action--claimed' : 'golf-credit-action golf-credit-action--primary');
     attBtn.type = 'button';
     attBtn.setAttribute('data-attendance', 'true');
+    if (wallet.attendanceClaimed) attBtn.appendChild(svgIcon('check', 15));
+    attBtn.appendChild(makeNode('span', '', wallet.attendanceClaimed ? t('attended') : t('attendance')));
     attBtn.addEventListener('click', requestAttendance);
+    attCard.appendChild(attHead);
     attCard.appendChild(attBtn);
-    attCard.appendChild(makeNode('p', 'golf-credit-muted', t('attendanceInfo', { amount: money(amountVal) })));
-    dialog.appendChild(attCard);
+    body.appendChild(attCard);
 
     var accLang = lang() === 'ko' ? 'ko' : 'en';
     if (wallet.kind === 'guest' || !account()) {
-      var loginCard = makeNode('div', 'golf-credit-card');
-      loginCard.appendChild(makeNode('p', 'golf-credit-login-copy', t('loginBenefit')));
+      var loginCard = makeNode('div', 'golf-credit-card golf-credit-card--accent');
+      var loginHead = makeNode('div', 'golf-credit-login-head');
+      loginHead.appendChild(makeNode('span', 'golf-credit-pill', '+700'));
+      loginHead.appendChild(makeNode('p', 'golf-credit-login-copy', t('loginBenefit')));
+      loginCard.appendChild(loginHead);
       var loginLink = makeNode('a', 'golf-credit-action', t('login'));
       loginLink.href = (root.archerlabAccount && typeof root.archerlabAccount.loginUrl === 'function')
         ? root.archerlabAccount.loginUrl(root.location ? root.location.href : '')
         : 'https://account.archerlab.dev/?lang=' + accLang;
       loginCard.appendChild(loginLink);
-      dialog.appendChild(loginCard);
+      body.appendChild(loginCard);
     }
 
-    var billing = makeNode('a', 'golf-credit-action', t('billing'));
+    var billing = makeNode('a', 'golf-credit-action golf-credit-action--footer');
     var baseAcc = (root.archerlabAccount && typeof root.archerlabAccount.accountUrl === 'function')
       ? root.archerlabAccount.accountUrl(root.location ? root.location.href : '')
       : 'https://account.archerlab.dev/account?lang=' + accLang;
     billing.href = baseAcc + (baseAcc.indexOf('#') === -1 ? '#billing-card' : '');
     billing.target = '_blank';
     billing.rel = 'noopener noreferrer';
-    dialog.appendChild(billing);
+    billing.appendChild(makeNode('span', '', t('billing')));
+    billing.appendChild(svgIcon('arrow', 14));
+    body.appendChild(billing);
   }
 
   function open(options) {
@@ -623,8 +723,9 @@
     if (document.querySelector('.golf-credit-button')) return;
     var btn = makeNode('button', 'golf-credit-button');
     btn.type = 'button';
-    var icon = makeNode('span', 'golf-credit-button__icon', '\u25c8');
+    var icon = makeNode('span', 'golf-credit-button__icon');
     icon.setAttribute('aria-hidden', 'true');
+    icon.appendChild(svgIcon('marker', 15));
     var labelEl = makeNode('span', 'golf-credit-button__label', t('balance'));
     var value = makeNode('span', 'golf-credit-button__value', '...');
     btn.appendChild(icon);
