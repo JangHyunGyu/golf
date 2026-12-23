@@ -646,3 +646,9 @@
     transition: none;
   }
 }
+
+.golf-credit-dialog:lang(ja),
+.golf-credit-dialog:lang(ja) * {
+  word-break: normal;
+  overflow-wrap: anywhere;
+}

@@ -625,21 +625,36 @@ function makeGolfTurnId() {
 
 async function runAnalysis() { var __oc2, __oc3, __oc4;
     const file = videoInput.files[0];
-    if (!file) return;
+    if (!file || isAnalyzing) return;
+
+    // 잔액 확인 대기 중 중복 클릭 차단
+    isAnalyzing = true;
+    analyzeBtn.disabled = true;
 
     const golfCredits = (typeof window !== 'undefined' && window.GolfCredits) ? window.GolfCredits : null;
     if (golfCredits && typeof golfCredits.beforeSend === 'function') {
-        const allowed = await golfCredits.beforeSend();
-        if (!allowed) return;
+        let allowed = false;
+        try {
+            allowed = await golfCredits.beforeSend();
+        } finally {
+            if (!allowed) {
+                isAnalyzing = false;
+                analyzeBtn.disabled = false;
+            }
+        }
+        if (!allowed) {
+            // 안내창이 닫히면 분석 버튼으로 초점 복귀
+            const creditDialog = document.querySelector('.golf-credit-dialog[open]');
+            if (creditDialog) creditDialog.addEventListener('close', () => analyzeBtn.focus(), { once: true });
+            return;
+        }
     }
 
-    isAnalyzing = true;
     latestAnalysisResult = "";
     currentAnalysisId = null;
     const creditTurnId = makeGolfTurnId();
 
     // UI State Change
-    analyzeBtn.disabled = true;
     document.getElementById('danceGenre').disabled = true;
     document.querySelector('label[for="videoInput"]').style.pointerEvents = "none";
     document.querySelector('label[for="videoInput"]').style.opacity = "0.5";
