@@ -914,3 +914,10 @@ select:is(:hover, :focus-visible) {
     --al-font-size: 11px;
   }
 }
+
+/* 일본어는 띄어쓰기가 없으므로 keep-all 해제 */
+:lang(ja) .analysis-container,
+:lang(ja) .guide-section p {
+  word-break: normal;
+  overflow-wrap: anywhere;
+}

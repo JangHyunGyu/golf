@@ -43,3 +43,12 @@ test('analysis.js checks balance before upload and handles 402 gracefully', () =
   assert.match(src, /initRes\.status === 402/);
   assert.match(src, /analyzeRes\.status === 402/);
 });
+
+test('Japanese pages override keep-all line breaking outside the credit dialog', () => {
+  const landingCss = fs.readFileSync(path.join(root, 'assets', 'css', 'landing-page.css'), 'utf8');
+  const analysisCss = fs.readFileSync(path.join(root, 'assets', 'css', 'analysis.css'), 'utf8');
+  assert.match(landingCss, /:lang\(ja\)\s+\.hub-title,\s*:lang\(ja\)\s+\.hub-desc\s*\{\s*word-break:\s*normal;\s*overflow-wrap:\s*anywhere;/);
+  assert.match(analysisCss, /:lang\(ja\)\s+\.analysis-container,\s*:lang\(ja\)\s+\.guide-section p\s*\{\s*word-break:\s*normal;\s*overflow-wrap:\s*anywhere;/);
+  assert.match(fs.readFileSync(path.join(root, 'index-jp.html'), 'utf8'), /landing-page\.css\?v=20261223-ja-v1/);
+  assert.match(fs.readFileSync(path.join(root, 'analysis-jp.html'), 'utf8'), /analysis\.css\?v=20261223-ja-v1/);
+});
