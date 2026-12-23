@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'golf-';
-const CACHE_NAME = 'golf-v1.0.10';
+const CACHE_NAME = 'golf-v1.0.11';
 const PRECACHE_URLS = [
     './',
     './index-en',

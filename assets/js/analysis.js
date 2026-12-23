@@ -627,9 +627,10 @@ async function runAnalysis() { var __oc2, __oc3, __oc4;
     const file = videoInput.files[0];
     if (!file || isAnalyzing) return;
 
-    // 잔액 확인 대기 중 중복 클릭 차단
+    // 잔액 확인 대기 중 중복 클릭·영상 교체 차단
     isAnalyzing = true;
     analyzeBtn.disabled = true;
+    videoInput.disabled = true;
 
     const golfCredits = (typeof window !== 'undefined' && window.GolfCredits) ? window.GolfCredits : null;
     if (golfCredits && typeof golfCredits.beforeSend === 'function') {
@@ -640,6 +641,7 @@ async function runAnalysis() { var __oc2, __oc3, __oc4;
             if (!allowed) {
                 isAnalyzing = false;
                 analyzeBtn.disabled = false;
+                videoInput.disabled = false;
             }
         }
         if (!allowed) {
@@ -892,6 +894,7 @@ async function runAnalysis() { var __oc2, __oc3, __oc4;
 
         // UI Restore
         analyzeBtn.disabled = false;
+        videoInput.disabled = false;
         document.getElementById('danceGenre').disabled = false;
         document.querySelector('label[for="videoInput"]').style.pointerEvents = "auto";
         document.querySelector('label[for="videoInput"]').style.opacity = "1";

@@ -21,7 +21,7 @@ test('analysis pages load credit button with auto attendance popup and bumped an
     const html = fs.readFileSync(path.join(root, file), 'utf8');
     assert.match(html, /service-credits\.css\?v=/, `${file} missing credit css`);
     assert.match(html, /data-credit-auto-attendance="true"/, `${file} must auto-popup attendance`);
-    assert.match(html, /analysis\.js\?v=1\.0\.10/, `${file} missing bumped analysis.js`);
+    assert.match(html, /analysis\.js\?v=1\.0\.11/, `${file} missing bumped analysis.js`);
   }
 });
 

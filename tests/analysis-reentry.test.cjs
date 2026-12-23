@@ -63,12 +63,14 @@ test('double click during the balance check starts only one analysis', async () 
   const first = context.runAnalysis();
   const second = context.runAnalysis();
   assert.equal(context.analyzeBtn.disabled, true);
+  assert.equal(context.videoInput.disabled, true);
   release(true);
   await Promise.all([first, second]);
   assert.equal(checks, 1);
   assert.deepEqual(calls, ['init', 'upload', 'check_status', 'analyze', 'save_result']);
   assert.equal(context.isAnalyzing, false);
   assert.equal(context.analyzeBtn.disabled, false);
+  assert.equal(context.videoInput.disabled, false);
 });
 
 test('a refused or failed balance check re-enables the analyze button', async () => {
@@ -80,5 +82,6 @@ test('a refused or failed balance check re-enables the analyze button', async ()
     assert.deepEqual(calls, []);
     assert.equal(context.isAnalyzing, false);
     assert.equal(context.analyzeBtn.disabled, false);
+    assert.equal(context.videoInput.disabled, false);
   }
 });
