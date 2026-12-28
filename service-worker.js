@@ -44,14 +44,16 @@ self.addEventListener('fetch', (event) => {
 
     const url = new URL(request.url);
     if (url.origin !== self.location.origin || url.pathname.endsWith('/version.json')) return;
-    // Account delivery stays outside app caches; session scripts must stay current.
-    if (url.pathname.startsWith('/_account/') || url.pathname === '/assets/js/archerlab-session.js') return;
+    // Account delivery stays outside app caches; session scripts and credits must stay current.
+    if (url.pathname.startsWith('/_account/') || url.pathname === '/assets/js/archerlab-session.js' || url.pathname === '/assets/js/service-credits.js') return;
 
     if (request.mode === 'navigate') {
+        if (url.search) return;
         event.respondWith(
             fetch(request)
                 .then((response) => {
-                    if (response.ok && !response.redirected) {
+                    const cc = (response.headers.get('Cache-Control') || '').toLowerCase();
+                    if (response.ok && !response.redirected && !cc.includes('no-store') && !cc.includes('private')) {
                         const copy = response.clone();
                         event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.put(request, copy)));
                     }
@@ -72,7 +74,8 @@ self.addEventListener('fetch', (event) => {
         const cached = await caches.match(request);
         const network = fetch(request)
             .then((response) => {
-                if (response.ok && !response.redirected) {
+                const cc = (response.headers.get('Cache-Control') || '').toLowerCase();
+                if (response.ok && !response.redirected && !cc.includes('no-store') && !cc.includes('private')) {
                     const copy = response.clone();
                     event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.put(request, copy)));
                 }

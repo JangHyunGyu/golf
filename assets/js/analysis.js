@@ -293,25 +293,43 @@ function parseAnalysisPayload(content) {
 function sanitizeAnalysisHtml(html) {
     const template = document.createElement("template");
     template.innerHTML = String(html || "");
-    const blocked = new Set(["SCRIPT", "IFRAME", "OBJECT", "EMBED", "LINK", "META", "STYLE", "FORM", "BASE"]);
+    const allowedTags = new Set([
+        "P", "BR", "HR", "H1", "H2", "H3", "H4", "H5", "H6",
+        "UL", "OL", "LI", "STRONG", "B", "EM", "I", "U", "S", "DEL",
+        "CODE", "PRE", "BLOCKQUOTE", "SPAN", "DIV", "TABLE", "THEAD",
+        "TBODY", "TR", "TH", "TD", "A"
+    ]);
     const clean = (node) => {
         [...node.childNodes].forEach((child) => {
-            if (child.nodeType !== 1) return;
-            if (blocked.has(child.tagName)) {
+            if (child.nodeType === 3) return;
+            if (child.nodeType !== 1) {
                 child.remove();
                 return;
             }
+            if (child.namespaceURI !== "http://www.w3.org/1999/xhtml" || !allowedTags.has(child.tagName)) {
+                child.remove();
+                return;
+            }
+            const tag = child.tagName;
             [...child.attributes].forEach((attr) => {
                 const name = attr.name.toLowerCase();
-                const value = attr.value.replace(/[\u0000-\u001f\s]+/g, "").toLowerCase();
-                if (name.startsWith("on") || name === "srcdoc" || name === "style") {
-                    child.removeAttribute(attr.name);
+                if (name === "class") {
+                    const safeCls = attr.value.replace(/[^a-zA-Z0-9_\-\s]/g, "").trim();
+                    if (safeCls) child.setAttribute("class", safeCls);
+                    else child.removeAttribute(attr.name);
                     return;
                 }
-                if ((name === "href" || name === "src" || name === "xlink:href") &&
-                    (value.startsWith("javascript:") || value.startsWith("vbscript:") || value.startsWith("data:"))) {
-                    child.removeAttribute(attr.name);
+                if (tag === "A" && name === "href") {
+                    try {
+                        const parsed = new URL(attr.value, window.location.href);
+                        if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+                            child.setAttribute("href", parsed.href);
+                            child.setAttribute("rel", "noopener noreferrer");
+                            return;
+                        }
+                    } catch (_) {}
                 }
+                child.removeAttribute(attr.name);
             });
             clean(child);
         });
