@@ -18,7 +18,6 @@
       need: '스윙 영상 분석 1회에는 50 크레딧이 필요해요. 출석체크나 충전으로 잔액을 채운 뒤 다시 시도해 주세요.',
       available: '스윙 분석 약 {n}회 이용 가능',
       cost: 'AI 스윙 영상 분석 1회당 50 크레딧 차감 (비골프 영상 판정 포함 · 서버 오류 시 자동 환불)',
-      shared: 'ArcherLab 공용 지갑으로 하렘·큐피드·챗봇·카르마와 잔액을 함께 써요.',
       subLabel: '구독 크레딧 {sub} · 영구 {perm}',
       attendance: '출석체크',
       attended: '오늘 출석 완료',
@@ -49,7 +48,6 @@
       need: 'Video swing analysis requires 50 credits. Check in or top up before uploading.',
       available: 'Up to {n} analyses available',
       cost: '50 credits per AI video analysis (non-golf rejection included · refunded on server errors)',
-      shared: 'Shared ArcherLab wallet across Harem, Cupid, Chatbot, Karma, and Golf.',
       subLabel: 'Plan credits {sub} · Permanent {perm}',
       attendance: 'Daily check-in',
       attended: 'Checked in today',
@@ -80,7 +78,6 @@
       need: 'スイング動画分析1回には50クレジットが必要です。出席チェックやチャージ後に再度お試しください。',
       available: 'スイング分析 あと約{n}回利用可能',
       cost: 'AI動画分析1回につき50クレジット消費（非ゴルフ動画判定含む · サーバーエラー時は自動返金）',
-      shared: 'ArcherLab共通ウォレットで他のサービスと残高を共有します。',
       subLabel: 'プラン {sub} · 通常 {perm}',
       attendance: '出席チェック',
       attended: '本日の出席完了',
@@ -641,7 +638,6 @@
 
     var rules = makeNode('div', 'golf-credit-rules');
     rules.appendChild(makeNode('p', 'golf-credit-copy', t('cost')));
-    rules.appendChild(makeNode('p', 'golf-credit-muted', t('shared')));
     body.appendChild(rules);
 
     var amountVal = wallet.attendanceAmount != null ? wallet.attendanceAmount : (wallet.kind === 'guest' ? 100 : 200);

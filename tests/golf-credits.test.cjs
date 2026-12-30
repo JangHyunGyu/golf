@@ -34,6 +34,7 @@ test('service-credits.js supports ko/en/ja copy and 50-credit pricing', () => {
   assert.match(src, /root\.GolfCredits = api;/);
   assert.match(src, /root\.HaremCredits = api;/);
   assert.match(src, /X-Device-Fp/);
+  assert.doesNotMatch(src, /공용 지갑|하렘·큐피드|Shared ArcherLab wallet|共通ウォレット/);
 });
 
 test('analysis.js checks balance before upload and handles 402 gracefully', () => {
