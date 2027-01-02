@@ -50,6 +50,6 @@ test('Japanese pages override keep-all line breaking outside the credit dialog',
   const analysisCss = fs.readFileSync(path.join(root, 'assets', 'css', 'analysis.css'), 'utf8');
   assert.match(landingCss, /:lang\(ja\)\s+\.hub-title,\s*:lang\(ja\)\s+\.hub-desc\s*\{\s*word-break:\s*normal;\s*overflow-wrap:\s*anywhere;/);
   assert.match(analysisCss, /:lang\(ja\)\s+\.analysis-container,\s*:lang\(ja\)\s+\.guide-section p\s*\{\s*word-break:\s*normal;\s*overflow-wrap:\s*anywhere;/);
-  assert.match(fs.readFileSync(path.join(root, 'index-jp.html'), 'utf8'), /landing-page\.css\?v=20261223-ja-v1/);
-  assert.match(fs.readFileSync(path.join(root, 'analysis-jp.html'), 'utf8'), /analysis\.css\?v=20261223-ja-v1/);
+  assert.match(fs.readFileSync(path.join(root, 'index-jp.html'), 'utf8'), /landing-page\.css\?v=20270102/);
+  assert.match(fs.readFileSync(path.join(root, 'analysis-jp.html'), 'utf8'), /analysis\.css\?v=20270102/);
 });

@@ -218,3 +218,26 @@ body > canvas {
   word-break: normal;
   overflow-wrap: anywhere;
 }
+
+/* Wrap whole navigation groups before translated titles get squeezed. */
+.site-header__inner { flex-wrap: wrap; }
+.site-header__left { flex-basis: max-content; }
+.site-header__left .brand { white-space: normal; overflow-wrap: anywhere; }
+
+@media (min-width: 561px) and (max-width: 720px) {
+  .archerlab-link { min-width: 40px; justify-content: center; }
+  .archerlab-link span { display: none; }
+}
+
+@media (min-width: 520px) and (max-height: 520px) {
+  #main.page { padding-block: 12px; }
+  .hub-container { max-width: 860px; }
+  .hub-card { grid-template-columns: 1fr 1fr; }
+  .hub-card__media { aspect-ratio: auto; min-height: 196px; }
+  .hub-card__media img { position: absolute; inset: 0; }
+  .hub-card__body { padding: 18px; }
+  .hub-rule, .hub-title, .hub-desc { margin-bottom: 10px; }
+  .hub-title { font-size: 1.25rem; }
+  .hub-desc { font-size: .92rem; }
+  .hub-arrow { width: 44px; height: 44px; }
+}
