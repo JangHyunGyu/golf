@@ -1,0 +1,19 @@
+:root { --press-rgb: 32, 144, 102; }
+:is(a[href], button, summary, input, textarea, select, [tabindex], [role=button]):focus-visible {
+  outline: 2px solid rgb(var(--press-rgb));
+  outline-offset: 2px;
+}
+@media (forced-colors: active) {
+  :focus-visible { outline-color: Highlight; }
+}
+
+@media (any-pointer: coarse) {
+  .site-header .site-nav__link, .site-header .brand, .site-header .archerlab-link,
+  .site-header button.golf-credit-button { min-height: 44px; }
+  .site-header .site-nav__link, .site-header .archerlab-link { min-width: 44px; }
+}
+@media (any-pointer: coarse) and (max-width: 420px) {
+  .site-header .site-header__inner { height: auto; flex-wrap: wrap; row-gap: 6px; }
+  .site-header .site-header__right { margin-left: auto; }
+}
+@media (hover: none) and (pointer: coarse) { #dropZone .upload-hint { display: none; } }
